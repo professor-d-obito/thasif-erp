@@ -29,9 +29,7 @@ export default function MenuCustomizerModal({
   onOpenModuleStudio,
   addAuditLog = () => {}
 }) {
-  if (!isOpen) return null;
-
-  const currentMenu = companyConfig.menuConfiguration || [];
+  const currentMenu = companyConfig?.menuConfiguration || [];
   const [menuList, setMenuList] = useState([...currentMenu]);
   const [editingKey, setEditingKey] = useState(null);
   const [editLabel, setEditLabel] = useState('');
@@ -44,6 +42,15 @@ export default function MenuCustomizerModal({
     category: 'Custom Features',
     isSuperAdminOnly: false
   });
+
+  // Keep menuList synchronized when modal opens with new config
+  useEffect(() => {
+    if (isOpen && companyConfig?.menuConfiguration) {
+      setMenuList([...companyConfig.menuConfiguration]);
+    }
+  }, [isOpen, companyConfig?.menuConfiguration]);
+
+  if (!isOpen) return null;
 
   // Toggle enable/disable
   const handleToggleEnable = (key) => {
