@@ -26,11 +26,11 @@ import { uploadObjectStorageFile, listMediaFiles } from '../utils/apiClient';
 const INITIAL_DRIVE_FILES = [
   {
     id: 'gdrive-001',
-    name: 'KAMUI_Spatial_Architecture_Master_Blueprint_v4.gdoc',
+    name: 'SDM_System_Architecture_Master_Blueprint_v4.gdoc',
     type: 'doc',
     size: '4.2 MB',
     lastModified: '2026-10-24 14:20',
-    owner: 'Professor D Obito',
+    owner: 'SDM Admin',
     url: 'https://docs.google.com',
     sharedWith: ['Kakashi Hatake', 'Itachi Uchiha'],
     starred: true
@@ -41,31 +41,31 @@ const INITIAL_DRIVE_FILES = [
     type: 'sheet',
     size: '18.9 MB',
     lastModified: '2026-10-23 18:45',
-    owner: 'Professor D Obito',
+    owner: 'SDM Admin',
     url: 'https://sheets.google.com',
     sharedWith: ['Shikamaru Nara', 'Mei Terumi'],
     starred: true
   },
   {
     id: 'gdrive-003',
-    name: 'Shinobi_Grand_Fleet_Tactical_Briefing_Deck.gslides',
+    name: 'SDM_Engineering_Q1_Sprint_Briefing_Deck.gslides',
     type: 'slides',
     size: '32.1 MB',
     lastModified: '2026-10-22 09:12',
-    owner: 'Professor D Obito',
+    owner: 'SDM Admin',
     url: 'https://slides.google.com',
     sharedWith: ['Grand Fleet Council'],
     starred: false
   },
   {
     id: 'gdrive-004',
-    name: 'Leaf_Shinobi_Corp_Signed_Procurement_Contract.pdf',
+    name: 'Northstar_FinTech_Signed_SOW_Contract.pdf',
     type: 'pdf',
     size: '1.8 MB',
     lastModified: '2026-10-21 16:30',
     owner: 'Kakashi Hatake',
     url: 'https://drive.google.com',
-    sharedWith: ['Professor D Obito'],
+    sharedWith: ['SDM Admin'],
     starred: true
   },
   {
@@ -85,7 +85,7 @@ const INITIAL_DRIVE_FILES = [
     type: 'doc',
     size: '2.1 MB',
     lastModified: '2026-10-24 20:00',
-    owner: 'Professor D Obito',
+    owner: 'SDM Admin',
     url: 'https://docs.google.com',
     sharedWith: ['Itachi Uchiha'],
     starred: true
@@ -153,7 +153,7 @@ export default function GoogleDriveView({
   }, []);
   
   // OAuth login form state
-  const [targetEmail, setTargetEmail] = useState(companyConfig.googleAccountEmail || 'obito.d.mastermind@gmail.com');
+  const [targetEmail, setTargetEmail] = useState(companyConfig.googleAccountEmail || 'ops@sdmsoftware.com');
   const [authError, setAuthError] = useState('');
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
@@ -184,7 +184,7 @@ export default function GoogleDriveView({
       };
 
       setDriveAuth(authPayload);
-      localStorage.setItem('kamui_erp_gdrive_auth_v1', JSON.stringify(authPayload));
+      localStorage.setItem('sdm_erp_gdrive_auth_v1', JSON.stringify(authPayload));
       setIsAuthenticating(false);
       playSuccess();
 
@@ -201,7 +201,7 @@ export default function GoogleDriveView({
     playChime();
     const revoked = { isAuthenticated: false, email: '', token: '' };
     setDriveAuth(revoked);
-    localStorage.removeItem('kamui_erp_gdrive_auth_v1');
+    localStorage.removeItem('sdm_erp_gdrive_auth_v1');
     addAuditLog({
       user: companyConfig.leader,
       action: 'GOOGLE_DRIVE_OAUTH_REVOKED',
@@ -294,7 +294,7 @@ export default function GoogleDriveView({
       lastModified: new Date().toISOString().replace('T', ' ').slice(0, 16),
       owner: companyConfig.leader,
       url: 'https://drive.google.com',
-      sharedWith: ['Mastermind Command'],
+      sharedWith: ['SDM Leadership'],
       starred: false
     };
 
@@ -392,7 +392,7 @@ export default function GoogleDriveView({
                 className="form-control"
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
-                placeholder="e.g. mastermind.obito@gmail.com"
+                placeholder="e.g. ops@sdmsoftware.com"
                 style={{ fontSize: '13.5px' }}
               />
               <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>

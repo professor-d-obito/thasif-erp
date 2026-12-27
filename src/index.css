@@ -2585,3 +2585,1231 @@ body::before {
 
 
 
+
+/* ==========================================================================
+   SDM MULTI-METHOD AUTHENTICATION PORTAL STYLES
+   ========================================================================== */
+.login-role-switch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--bg-input);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.login-role-switch-grid .login-role-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.login-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.login-method-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.login-method-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.login-method-tab.active {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(59, 130, 246, 0.55);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.otp-digit-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.otp-digit-box {
+  width: 100%;
+  height: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 10px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.otp-digit-box:focus {
+  border-color: var(--accent-crimson);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.sso-provider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.sso-provider-btn:hover:not(:disabled) {
+  border-color: var(--accent-crimson);
+  background: rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+
+.sso-provider-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .login-method-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .otp-digit-box {
+    height: 42px;
+    font-size: 17px;
+  }
+}
+
+/* ==========================================================================
+   SOFTWARE DEVELOPER MACHINE (SDM)
+   APPLE HIG / macOS SEQUOIA & SONOMA ENTERPRISE DESIGN SYSTEM
+   Light Mode Default (#F5F5F7) + Dark Mode (#161617)
+   ========================================================================== */
+
+:root,
+[data-theme="macos-light"],
+[data-theme="stadium-daylight"],
+[data-theme="konoha-light"] {
+  color-scheme: light;
+
+  /* Apple Surface System */
+  --bg-primary: #F5F5F7;
+  --bg-secondary: rgba(245, 245, 247, 0.78);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAFAFC;
+  --bg-surface: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+  --bg-topbar: rgba(255, 255, 255, 0.72);
+  --bg-overlay: rgba(29, 29, 31, 0.28);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-divider: rgba(0, 0, 0, 0.05);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --border-accent: rgba(0, 113, 227, 0.35);
+  --border-glow: 0 0 0 3px rgba(0, 113, 227, 0.18);
+
+  /* Apple System Blue Accent (mapped onto existing token names so every component inherits it) */
+  --accent-crimson: #0071E3;
+  --accent-crimson-light: #0077ED;
+  --accent-crimson-dark: #0066CC;
+  --accent-crimson-glow: rgba(0, 113, 227, 0.16);
+  --accent-purple: #5856D6;
+  --accent-purple-glow: rgba(88, 86, 214, 0.16);
+  --accent-cyan: #0071E3;
+  --accent-emerald: #1B5E20;
+  --accent-amber: #E65100;
+  --accent-tint: rgba(0, 113, 227, 0.09);
+
+  /* Typography Colors */
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-muted: #86868B;
+  --text-highlight: #0071E3;
+
+  /* Semantic Status Pills */
+  --status-success-bg: #E8F5E9;
+  --status-success-text: #1B5E20;
+  --status-warning-bg: #FFF8E1;
+  --status-warning-text: #E65100;
+  --status-danger-bg: #FFEBEE;
+  --status-danger-text: #C62828;
+  --status-info-bg: #E8F2FC;
+  --status-info-text: #0055B3;
+  --status-neutral-bg: #F1F1F4;
+  --status-neutral-text: #48484A;
+
+  /* Fonts */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry */
+  --sidebar-width: 240px;
+  --header-height: 56px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Restrained Ambient Shadows */
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --sheet-shadow: 0 24px 48px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --transition-smooth: all 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --hover-row: rgba(0, 0, 0, 0.02);
+  --hover-control: rgba(0, 0, 0, 0.045);
+}
+
+[data-theme="macos-dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #161617;
+  --bg-secondary: rgba(22, 22, 23, 0.80);
+  --bg-card: #1E1E20;
+  --bg-card-hover: #252528;
+  --bg-surface: #1E1E20;
+  --bg-input: #1A1A1C;
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-topbar: rgba(28, 28, 30, 0.78);
+  --bg-overlay: rgba(0, 0, 0, 0.56);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-divider: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(10, 132, 255, 0.42);
+  --border-glow: 0 0 0 3px rgba(10, 132, 255, 0.28);
+
+  --accent-crimson: #0A84FF;
+  --accent-crimson-light: #2B95FF;
+  --accent-crimson-dark: #0071E3;
+  --accent-crimson-glow: rgba(10, 132, 255, 0.22);
+  --accent-purple: #5E5CE6;
+  --accent-cyan: #0A84FF;
+  --accent-tint: rgba(10, 132, 255, 0.16);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-muted: #86868B;
+  --text-highlight: #70B8FF;
+
+  --status-success-bg: rgba(48, 209, 88, 0.16);
+  --status-success-text: #6EE787;
+  --status-warning-bg: rgba(255, 159, 10, 0.16);
+  --status-warning-text: #FFCA6B;
+  --status-danger-bg: rgba(255, 69, 58, 0.16);
+  --status-danger-text: #FF8E88;
+  --status-info-bg: rgba(10, 132, 255, 0.18);
+  --status-info-text: #70B8FF;
+  --status-neutral-bg: rgba(255, 255, 255, 0.08);
+  --status-neutral-text: #D1D1D6;
+
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sheet-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --hover-row: rgba(255, 255, 255, 0.03);
+  --hover-control: rgba(255, 255, 255, 0.06);
+}
+
+/* Remove loud neon atmospheric radial mesh across macOS themes */
+[data-theme="macos-light"] body::before,
+[data-theme="macos-dark"] body::before,
+[data-theme="stadium-daylight"] body::before {
+  display: none !important;
+  background: none !important;
+}
+
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Lucide 1.5px consistent stroke */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+/* Tabular figures for KPIs, tables, and finances */
+.kpi-value,
+.data-table td,
+.sdm-tabular,
+.nav-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle macOS scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(134, 134, 139, 0.3);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 134, 139, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* --------------------------------------------------------------------------
+   FINDER-STYLE 240px FROSTED LEFT SIDEBAR (Fixed on Desktop, Drawer on Mobile)
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .app-sidebar,
+[data-theme="macos-dark"] .app-sidebar {
+  width: 240px !important;
+  background: var(--bg-secondary) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1024px) {
+  [data-theme="macos-light"] .app-sidebar,
+  [data-theme="macos-dark"] .app-sidebar {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 40 !important;
+  }
+
+  [data-theme="macos-light"] .app-main,
+  [data-theme="macos-dark"] .app-main {
+    margin-left: 240px !important;
+    width: calc(100% - 240px) !important;
+  }
+
+  [data-theme="macos-light"] .stadium-menu-backdrop,
+  [data-theme="macos-dark"] .stadium-menu-backdrop,
+  [data-theme="macos-light"] .macos-mobile-menu-btn,
+  [data-theme="macos-dark"] .macos-mobile-menu-btn,
+  [data-theme="macos-light"] .macos-topbar-brand,
+  [data-theme="macos-dark"] .macos-topbar-brand,
+  [data-theme="macos-light"] #sidebar-pin-btn,
+  [data-theme="macos-dark"] #sidebar-pin-btn,
+  [data-theme="macos-light"] #sidebar-close-btn,
+  [data-theme="macos-dark"] #sidebar-close-btn {
+    display: none !important;
+  }
+}
+
+[data-theme="macos-light"] .sidebar-header,
+[data-theme="macos-dark"] .sidebar-header {
+  padding: 14px 14px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="macos-light"] .sidebar-brand-avatar,
+[data-theme="macos-dark"] .sidebar-brand-avatar {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+}
+
+[data-theme="macos-light"] .sidebar-nav,
+[data-theme="macos-dark"] .sidebar-nav {
+  padding: 10px 10px !important;
+  gap: 2px !important;
+}
+
+[data-theme="macos-light"] .sidebar-section-title,
+[data-theme="macos-dark"] .sidebar-section-title {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-muted) !important;
+  padding: 12px 10px 4px !important;
+}
+
+[data-theme="macos-light"] .nav-item-btn,
+[data-theme="macos-dark"] .nav-item-btn {
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid transparent !important;
+  gap: 9px !important;
+}
+
+[data-theme="macos-light"] .nav-item-btn:hover,
+[data-theme="macos-dark"] .nav-item-btn:hover {
+  background: var(--hover-control) !important;
+  border-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="macos-light"] .nav-item-btn.active,
+[data-theme="macos-dark"] .nav-item-btn.active {
+  background: var(--accent-tint) !important;
+  color: var(--accent-crimson) !important;
+  border-color: transparent !important;
+  border-left: 1px solid transparent !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="macos-light"] .nav-item-btn.active svg,
+[data-theme="macos-dark"] .nav-item-btn.active svg {
+  color: var(--accent-crimson) !important;
+  filter: none !important;
+}
+
+[data-theme="macos-light"] .nav-badge,
+[data-theme="macos-dark"] .nav-badge {
+  background: var(--status-neutral-bg) !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  padding: 1px 6px !important;
+}
+
+[data-theme="macos-light"] .sidebar-footer,
+[data-theme="macos-dark"] .sidebar-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  padding: 12px !important;
+}
+
+/* --------------------------------------------------------------------------
+   STICKY 56px MINIMAL FROSTED TOPBAR
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .app-header,
+[data-theme="macos-dark"] .app-header {
+  height: 56px !important;
+  padding: 0 24px !important;
+  background: var(--bg-topbar) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="macos-light"] .header-search,
+[data-theme="macos-dark"] .header-search {
+  height: 34px !important;
+  padding: 0 10px 0 12px !important;
+  border-radius: 8px !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="macos-light"] .header-search:focus-within,
+[data-theme="macos-dark"] .header-search:focus-within {
+  background: var(--bg-input) !important;
+  border-color: var(--accent-crimson) !important;
+  box-shadow: var(--border-glow) !important;
+}
+
+.sdm-cmd-kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-elevated, var(--bg-surface));
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+[data-theme="macos-light"] .action-icon-btn,
+[data-theme="macos-dark"] .action-icon-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="macos-light"] .action-icon-btn:hover,
+[data-theme="macos-dark"] .action-icon-btn:hover {
+  background: var(--hover-control) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT AREA, CARDS & KPI METRIC CARDS
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .page-container,
+[data-theme="macos-dark"] .page-container {
+  padding: 24px 28px !important;
+  gap: 20px !important;
+  max-width: 1440px;
+}
+
+[data-theme="macos-light"] .glass-panel,
+[data-theme="macos-dark"] .glass-panel {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: none !important;
+  padding: 20px !important;
+}
+
+[data-theme="macos-light"] .kpi-card,
+[data-theme="macos-dark"] .kpi-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--glass-shadow) !important;
+  padding: 18px 20px !important;
+  transition: var(--transition-smooth) !important;
+}
+
+[data-theme="macos-light"] .kpi-card::before,
+[data-theme="macos-dark"] .kpi-card::before {
+  display: none !important;
+}
+
+[data-theme="macos-light"] .kpi-card:hover,
+[data-theme="macos-dark"] .kpi-card:hover {
+  transform: none !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="macos-light"] .kpi-value,
+[data-theme="macos-dark"] .kpi-value {
+  font-family: var(--font-display) !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+}
+
+/* Minimal macOS Overview Header (replaces loud stadium hero banner) */
+[data-theme="macos-light"] .hero-banner.macos-overview-header,
+[data-theme="macos-dark"] .hero-banner.macos-overview-header {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--glass-shadow) !important;
+  min-height: auto !important;
+}
+
+[data-theme="macos-light"] .hero-banner.macos-overview-header .hero-content,
+[data-theme="macos-dark"] .hero-banner.macos-overview-header .hero-content {
+  padding: 22px 24px !important;
+}
+
+[data-theme="macos-light"] .hero-text h2,
+[data-theme="macos-dark"] .hero-text h2 {
+  background: none !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+[data-theme="macos-light"] .hero-text p,
+[data-theme="macos-dark"] .hero-text p {
+  color: var(--text-secondary) !important;
+  font-size: 13.5px !important;
+}
+
+[data-theme="macos-light"] .hero-avatar-box,
+[data-theme="macos-dark"] .hero-avatar-box {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS, INPUTS, FOCUS RINGS
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .btn-primary,
+[data-theme="macos-dark"] .btn-primary {
+  background: var(--accent-crimson) !important;
+  color: #FFFFFF !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  padding: 7px 14px !important;
+  transition: var(--transition-smooth) !important;
+}
+
+[data-theme="macos-light"] .btn-primary:hover,
+[data-theme="macos-dark"] .btn-primary:hover {
+  background: var(--accent-crimson-light) !important;
+  transform: none !important;
+  box-shadow: 0 2px 6px rgba(0, 113, 227, 0.22) !important;
+}
+
+[data-theme="macos-light"] .btn-secondary,
+[data-theme="macos-dark"] .btn-secondary {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  padding: 7px 14px !important;
+}
+
+[data-theme="macos-light"] .btn-secondary:hover,
+[data-theme="macos-dark"] .btn-secondary:hover {
+  background: var(--hover-control) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="macos-light"] .btn-primary:focus-visible,
+[data-theme="macos-dark"] .btn-primary:focus-visible,
+[data-theme="macos-light"] .btn-secondary:focus-visible,
+[data-theme="macos-dark"] .btn-secondary:focus-visible,
+[data-theme="macos-light"] .form-control:focus,
+[data-theme="macos-dark"] .form-control:focus {
+  outline: none !important;
+  border-color: var(--accent-crimson) !important;
+  box-shadow: var(--border-glow) !important;
+}
+
+[data-theme="macos-light"] .form-control,
+[data-theme="macos-dark"] .form-control {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 13.5px !important;
+}
+
+/* --------------------------------------------------------------------------
+   DATA TABLES — Borderless Horizontal Rows & Faint Dividers
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .data-table,
+[data-theme="macos-dark"] .data-table {
+  border-collapse: collapse !important;
+}
+
+[data-theme="macos-light"] .data-table th,
+[data-theme="macos-dark"] .data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-card) !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+  padding: 11px 14px !important;
+}
+
+[data-theme="macos-light"] .data-table td,
+[data-theme="macos-dark"] .data-table td {
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-divider) !important;
+  padding: 12px 14px !important;
+}
+
+[data-theme="macos-light"] .data-table tr:hover td,
+[data-theme="macos-dark"] .data-table tr:hover td {
+  background: var(--hover-row) !important;
+}
+
+/* --------------------------------------------------------------------------
+   SEMANTIC STATUS PILLS (Apple HIG Subtle Tints)
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .status-badge,
+[data-theme="macos-dark"] .status-badge {
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: none !important;
+  background: var(--status-neutral-bg) !important;
+  color: var(--status-neutral-text) !important;
+}
+
+[data-theme="macos-light"] .status-badge.paid,
+[data-theme="macos-light"] .status-badge.in_stock,
+[data-theme="macos-light"] .status-badge.active,
+[data-theme="macos-light"] .status-badge.done,
+[data-theme="macos-dark"] .status-badge.paid,
+[data-theme="macos-dark"] .status-badge.in_stock,
+[data-theme="macos-dark"] .status-badge.active,
+[data-theme="macos-dark"] .status-badge.done {
+  background: var(--status-success-bg) !important;
+  color: var(--status-success-text) !important;
+}
+
+[data-theme="macos-light"] .status-badge.pending,
+[data-theme="macos-light"] .status-badge.in_progress,
+[data-theme="macos-light"] .status-badge.on_mission,
+[data-theme="macos-dark"] .status-badge.pending,
+[data-theme="macos-dark"] .status-badge.in_progress,
+[data-theme="macos-dark"] .status-badge.on_mission {
+  background: var(--status-warning-bg) !important;
+  color: var(--status-warning-text) !important;
+}
+
+[data-theme="macos-light"] .status-badge.overdue,
+[data-theme="macos-light"] .status-badge.low_stock,
+[data-theme="macos-light"] .status-badge.critical,
+[data-theme="macos-dark"] .status-badge.overdue,
+[data-theme="macos-dark"] .status-badge.low_stock,
+[data-theme="macos-dark"] .status-badge.critical {
+  background: var(--status-danger-bg) !important;
+  color: var(--status-danger-text) !important;
+}
+
+[data-theme="macos-light"] .status-badge.s_rank,
+[data-theme="macos-light"] .status-badge.a_rank,
+[data-theme="macos-dark"] .status-badge.s_rank,
+[data-theme="macos-dark"] .status-badge.a_rank {
+  background: var(--status-info-bg) !important;
+  color: var(--status-info-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   MODALS & SHEETS (macOS Frosted Backdrop)
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .modal-overlay,
+[data-theme="macos-dark"] .modal-overlay {
+  background: var(--bg-overlay) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="macos-light"] .modal-content,
+[data-theme="macos-dark"] .modal-content {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--sheet-shadow) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CLEAN macOS LOGIN PORTAL
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .login-page-container,
+[data-theme="macos-dark"] .login-page-container {
+  background: var(--bg-primary) !important;
+}
+
+[data-theme="macos-light"] .macos-login-bg,
+[data-theme="macos-dark"] .macos-login-bg {
+  background: var(--bg-primary) !important;
+}
+
+[data-theme="macos-light"] .login-top-bar.macos-login-topbar,
+[data-theme="macos-dark"] .login-top-bar.macos-login-topbar {
+  background: var(--bg-topbar) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="macos-light"] .login-glass-card,
+[data-theme="macos-dark"] .login-glass-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--sheet-shadow) !important;
+  backdrop-filter: none !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="macos-light"] .login-avatar-seal-box,
+[data-theme="macos-dark"] .login-avatar-seal-box {
+  background: transparent !important;
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.16) !important;
+  border: none !important;
+  border-radius: 18px !important;
+}
+
+[data-theme="macos-light"] .login-title,
+[data-theme="macos-dark"] .login-title {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+[data-theme="macos-light"] .login-role-switch-grid,
+[data-theme="macos-dark"] .login-role-switch-grid,
+[data-theme="macos-light"] .login-method-tabs,
+[data-theme="macos-dark"] .login-method-tabs {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="macos-light"] .login-method-tab.active,
+[data-theme="macos-dark"] .login-method-tab.active {
+  background: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="macos-light"] .otp-digit-box,
+[data-theme="macos-dark"] .otp-digit-box {
+  background: var(--bg-input) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="macos-light"] .otp-digit-box:focus,
+[data-theme="macos-dark"] .otp-digit-box:focus {
+  border-color: var(--accent-crimson) !important;
+  box-shadow: var(--border-glow) !important;
+  background: var(--bg-input) !important;
+}
+
+[data-theme="macos-light"] .sso-provider-btn,
+[data-theme="macos-dark"] .sso-provider-btn {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02) !important;
+}
+
+[data-theme="macos-light"] .sso-provider-btn:hover:not(:disabled),
+[data-theme="macos-dark"] .sso-provider-btn:hover:not(:disabled) {
+  background: var(--hover-control) !important;
+  border-color: var(--accent-crimson) !important;
+  transform: none !important;
+}
+
+/* Mobile Bottom Tab Bar — Frosted macOS Light/Dark */
+[data-theme="macos-light"] .mobile-bottom-tab-bar,
+[data-theme="macos-dark"] .mobile-bottom-tab-bar {
+  background: var(--bg-topbar) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="macos-light"] .mobile-tab-btn.active,
+[data-theme="macos-dark"] .mobile-tab-btn.active {
+  color: var(--accent-crimson) !important;
+}
+
+/* Kanban Columns */
+[data-theme="macos-light"] .kanban-column,
+[data-theme="macos-dark"] .kanban-column {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE CONTRAST SAFETY NET
+   Ensures any legacy inline color:'#ffffff' / '#e2e8f0' inside cards stays crisp
+   #1D1D1F on white #FFFFFF surfaces, while preserving white text on blue buttons.
+   -------------------------------------------------------------------------- */
+[data-theme="macos-light"] .glass-panel [style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .glass-panel [style*="color: #ffffff"],
+[data-theme="macos-light"] .glass-panel [style*="color: #fff"],
+[data-theme="macos-light"] .glass-panel [style*="color: rgb(226, 232, 240)"],
+[data-theme="macos-light"] .glass-panel [style*="color: #e2e8f0"],
+[data-theme="macos-light"] .page-container h1[style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .page-container h2[style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .page-container h3[style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .page-container h4[style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .modal-content [style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .modal-content [style*="color: rgb(226, 232, 240)"],
+[data-theme="macos-light"] .login-glass-card label[style*="color: rgb(226, 232, 240)"],
+[data-theme="macos-light"] .login-glass-card [style*="color: rgb(255, 255, 255)"],
+[data-theme="macos-light"] .login-glass-card [style*="color: rgb(226, 232, 240)"],
+[data-theme="macos-light"] .login-glass-card [style*="color: #ffffff"],
+[data-theme="macos-light"] .app-header [style*="color: rgb(255, 255, 255)"] {
+  color: #1D1D1F !important;
+}
+
+/* Re-affirm crisp white text inside solid accent buttons & badges */
+[data-theme="macos-light"] .btn-primary,
+[data-theme="macos-light"] .btn-primary *,
+[data-theme="macos-light"] button.active[style*="background: var(--accent-crimson)"],
+[data-theme="macos-light"] button.active[style*="background: var(--accent-crimson)"] *,
+[data-theme="macos-light"] .login-onepiece-badge *,
+[data-theme="macos-light"] .mobile-tab-badge {
+  color: #FFFFFF !important;
+}
+
+/* Soft light-mode overrides for dark translucent inline card backgrounds */
+[data-theme="macos-light"] .login-glass-card button[style*="rgba(255, 255, 255, 0.03)"],
+[data-theme="macos-light"] .glass-panel div[style*="rgba(18, 20, 30"],
+[data-theme="macos-light"] .glass-panel div[style*="rgba(14, 19, 32"],
+[data-theme="macos-light"] .glass-panel div[style*="rgba(255, 255, 255, 0.02)"],
+[data-theme="macos-light"] .glass-panel div[style*="rgba(255, 255, 255, 0.03)"],
+[data-theme="macos-light"] .glass-panel div[style*="rgba(255, 255, 255, 0.04)"] {
+  background: #F5F5F7 !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="macos-light"] .login-glass-card .login-role-btn.active {
+  background: #FFFFFF !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="macos-light"] .login-glass-card .login-role-btn.active div {
+  color: #1D1D1F !important;
+}
+
+[data-theme="macos-light"] .login-glass-card .login-role-btn.active svg {
+  color: #0071E3 !important;
+}
+
+/* Mobile Sidebar Drawer Behavior (< 1024px) */
+@media (max-width: 1023px) {
+  [data-theme="macos-light"] .app-sidebar.stadium-sidebar-open,
+  [data-theme="macos-dark"] .app-sidebar.stadium-sidebar-open {
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.16) !important;
+  }
+
+  [data-theme="macos-light"] .page-container,
+  [data-theme="macos-dark"] .page-container {
+    padding: 16px 14px !important;
+  }
+}
+
+/* ==========================================================================
+   PRECISION ALIGNMENT SYSTEM — Desktop, Tablet & Mobile Symmetry
+   ========================================================================== */
+
+/* Prevent flex/grid children from overflowing horizontal bounds */
+.app-container,
+.app-main,
+.page-container,
+.dashboard-flagship-1-grid > *,
+.dashboard-flagship-2-grid > *,
+.kpi-grid > *,
+.form-grid-responsive > *,
+.split-grid-wide-left > *,
+.triple-grid-responsive > * {
+  min-width: 0;
+}
+
+/* Center page content cleanly on ultra-wide displays */
+.page-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Equal-height KPI cards with baseline-aligned bottom footers */
+.kpi-grid {
+  align-items: stretch;
+}
+
+.kpi-grid > .kpi-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Responsive reusable layout grids (replacing rigid inline gridTemplateColumns) */
+.split-grid-wide-left {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.triple-grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pair-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.invoice-item-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(60px, 1fr) minmax(80px, 1.5fr) minmax(80px, 1.5fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.builder-field-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(0, 2fr) minmax(0, 1.5fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.menu-customizer-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+/* Clean Topbar Alignment on Desktop (Sidebar already shows brand) */
+@media (min-width: 1024px) {
+  [data-theme="macos-light"] .app-header,
+  [data-theme="macos-dark"] .app-header {
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  [data-theme="macos-light"] .app-header > div:first-child,
+  [data-theme="macos-dark"] .app-header > div:first-child {
+    display: none !important;
+  }
+
+  [data-theme="macos-light"] .header-search,
+  [data-theme="macos-dark"] .header-search {
+    flex: 0 1 380px !important;
+    max-width: 380px !important;
+    margin-right: auto !important;
+  }
+
+  [data-theme="macos-light"] .header-status-pill-container,
+  [data-theme="macos-dark"] .header-status-pill-container {
+    flex-shrink: 0;
+  }
+
+  [data-theme="macos-light"] .header-actions,
+  [data-theme="macos-dark"] .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+}
+
+/* Ensure header popovers never clip off-screen on mobile */
+.header-popover-menu {
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 480px) {
+  .header-popover-menu {
+    position: fixed !important;
+    top: 62px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    z-index: 1200 !important;
+  }
+}
+
+/* Ensure horizontal scroll on wide data tables on tablet without pushing viewport */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Consistent alignment on Login Portal for shorter laptops & phones */
+.login-card-wrapper {
+  margin: 76px auto 28px auto !important;
+}
+
+/* Clean macOS Topbar height symmetry */
+.login-top-bar {
+  height: 58px !important;
+  padding: 0 24px !important;
+}
+
+/* Collapse multi-column grids cleanly on Tablet & Mobile */
+@media (max-width: 1024px) {
+  .split-grid-wide-left,
+  .triple-grid-responsive {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-grid-3,
+  .split-grid-wide-left,
+  .triple-grid-responsive,
+  .menu-customizer-grid-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .invoice-item-grid-row,
+  .builder-field-grid-row {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .invoice-item-grid-row > :first-child,
+  .builder-field-grid-row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .panel-header {
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .login-top-bar {
+    padding: 0 14px !important;
+  }
+
+  .login-card-wrapper {
+    margin: 70px auto 24px auto !important;
+  }
+
+  /* Keep Exercise & Dashboard cards vertically aligned with clean spacing */
+  .kpi-card {
+    gap: 6px !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE BOX & KPI CARD PRECISION FIXES (Eliminates clipping & 3+1 orphans)
+   ========================================================================== */
+
+/* Short brand label hidden on desktop, shown cleanly on small phones */
+.macos-brand-short {
+  display: none;
+}
+
+.trend-pill {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  /* Symmetrical 2x2 grid for 4-card KPI strips (e.g. Exercise, Dashboard) */
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Full-width stacked cards for 3-card currency strips (Finance, Invoicing, Team) */
+  .kpi-grid.kpi-grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Never clip numbers or buttons inside KPI cards */
+  .kpi-card {
+    overflow: visible !important;
+    min-width: 0 !important;
+    padding: 14px 14px !important;
+  }
+
+  .kpi-title {
+    font-size: 11px !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1.3 !important;
+  }
+
+  .kpi-value {
+    font-size: clamp(19px, 5vw, 24px) !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+  }
+
+  .kpi-footer {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* Keep data-table card last row (AMOUNT) cleanly left/right aligned like other rows */
+  .data-table td:last-child {
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  /* Ensure Exercise search bar spans full width cleanly */
+  #exercise-workspace-page input.form-control {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Keep status badges from awkwardly breaking mid-phrase */
+  .status-badge {
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Show crisp "SDM" instead of truncated "SDM SOFTWAR..." */
+  .macos-brand-full {
+    display: none !important;
+  }
+  .macos-brand-short {
+    display: inline !important;
+  }
+  .brand-title-text {
+    max-width: none !important;
+  }
+}

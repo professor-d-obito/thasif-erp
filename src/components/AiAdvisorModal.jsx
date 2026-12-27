@@ -25,7 +25,7 @@ export default function AiAdvisorModal({
   const [messages, setMessages] = useState([
     {
       sender: 'kiri',
-      text: `Greetings, Supreme Mastermind ${companyConfig.leader}! I am Kiri-AI, your Tactical Shinobi Advisor. All dimensional nodes are calibrated. How can I assist with ERP intelligence today?`
+      text: `Hello ${companyConfig.leader}! I am SDM Assistant, your software delivery & operations copilot. How can I help track projects, requirements, or finances today?`
     }
   ]);
   const [inputVal, setInputVal] = useState('');
@@ -55,7 +55,7 @@ export default function AiAdvisorModal({
       responseText = `🧾 Billing Dispatch: You have ${pending.length} pending receivables totaling ${companyConfig.currency}${pendingSum.toFixed(2)}. The largest outstanding invoice is for ${pending[0]?.client || 'N/A'}.`;
     } else if (queryType === 'operatives') {
       const onMission = operatives.filter(o => o.status === 'On Mission').length;
-      responseText = `🥷 Operative Readiness: ${operatives.length} elite specialists enlisted. ${onMission} currently deployed on high-priority field missions. Zero security breaches detected in Kamui sector!`;
+      responseText = `Team Readiness: ${operatives.length} SDM team members active. ${onMission} currently assigned to active delivery tasks. No security issues detected.`;
     }
 
     setMessages(prev => [
@@ -73,7 +73,7 @@ export default function AiAdvisorModal({
     const userQ = inputVal.trim();
     setInputVal('');
 
-    let aiReply = `Understood, Mastermind ${companyConfig.leader}. Processing directive regarding: "${userQ}". Current telemetry confirms all subsystems within optimal parameters.`;
+    let aiReply = `Understood, ${companyConfig.leader}. Reviewing request: "${userQ}". All SDM ERP modules are operational.`;
 
     const lower = userQ.toLowerCase();
     if (lower.includes('stock') || lower.includes('inventory') || lower.includes('armory')) {
@@ -82,8 +82,8 @@ export default function AiAdvisorModal({
     } else if (lower.includes('money') || lower.includes('cash') || lower.includes('finance') || lower.includes('treasury')) {
       const income = transactions.filter(t => t.type === 'Income').reduce((a, b) => a + b.amount, 0);
       aiReply = `Treasury reports a gross inflow of ${companyConfig.currency}${income.toLocaleString('en-US')}. Vault Alpha liquidity is secure.`;
-    } else if (lower.includes('obito') || lower.includes('professor') || lower.includes('kamui')) {
-      aiReply = `Professor D Obito's Crimson Protocol is active with 100% quantum synchronization. The Kamui dimension stands ready.`;
+    } else if (lower.includes('sdm') || lower.includes('status') || lower.includes('system')) {
+      aiReply = `SDM Software Solutions ERP is online with real-time database synchronization and RBAC security active.`;
     }
 
     setMessages(prev => [

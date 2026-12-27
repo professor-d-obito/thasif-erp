@@ -1,5 +1,5 @@
 /**
- * Vertex Work Stadium ERP // Object Storage Engine
+ * SDM Software Solutions ERP // Object Storage Engine
  * Configures local disk storage (/uploads) with plug-and-play Cloudinary & AWS S3 adapter.
  * Saves file metadata and generated asset URLs into the relational media_files table.
  */
@@ -8,6 +8,7 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { createClient } from '@supabase/supabase-js';
 import db from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -59,7 +60,7 @@ export const upload = multer({
  * @returns {object} Database record with accessible URL
  */
 export async function processAndSaveMedia(file, meta = {}) {
-  const { entityType = 'general', entityId = null, uploadedBy = 'Alexander Vance', baseUrl = '' } = meta;
+  const { entityType = 'general', entityId = null, uploadedBy = 'SDM Admin', baseUrl = '' } = meta;
 
   const fileId = `MEDIA-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const relativeUrl = `/uploads/${file.filename}`;
@@ -68,8 +69,42 @@ export async function processAndSaveMedia(file, meta = {}) {
   let storageType = 'local';
   let targetUrl = fullUrl;
 
+  // Supabase Storage Adapter (uploads directly to 'erp-assets' public bucket when configured in .env)
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseKey && !supabaseUrl.includes('your-project')) {
+    try {
+      const supabaseAdmin = createClient(supabaseUrl, supabaseKey);
+      const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'erp-assets';
+      const storagePath = `${entityType}/${file.filename}`;
+      const fileBuffer = fs.readFileSync(file.path);
+
+      const { error: uploadErr } = await supabaseAdmin.storage
+        .from(bucket)
+        .upload(storagePath, fileBuffer, {
+          contentType: file.mimetype,
+          cacheControl: '0',
+          upsert: true
+        });
+
+      if (uploadErr) throw uploadErr;
+
+      const { data: publicUrlData } = supabaseAdmin.storage
+        .from(bucket)
+        .getPublicUrl(storagePath);
+
+      if (publicUrlData?.publicUrl) {
+        storageType = 'supabase';
+        targetUrl = `${publicUrlData.publicUrl}?t=${Date.now()}`;
+        console.log(`[Storage] Uploaded '${file.filename}' to Supabase Storage bucket '${bucket}'.`);
+      }
+    } catch (sbErr) {
+      console.warn('[Storage] Supabase Storage fallback to local disk:', sbErr.message);
+    }
+  }
+
   // Cloudinary Plug-and-Play Adapter Check
-  if (process.env.CLOUDINARY_URL || process.env.CLOUDINARY_CLOUD_NAME) {
+  if (storageType === 'local' && (process.env.CLOUDINARY_URL || process.env.CLOUDINARY_CLOUD_NAME)) {
     try {
       console.log(`[Storage] Cloudinary configured. Uploading ${file.filename}...`);
       // When Cloudinary credentials are provided in .env, upload can be delegated

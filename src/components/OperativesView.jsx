@@ -1,27 +1,27 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  Plus, 
-  Mail, 
-  Phone, 
-  Briefcase, 
-  Shield, 
-  Trash2, 
-  Edit2, 
-  LayoutGrid, 
-  List, 
+import {
+  Users,
+  Plus,
+  Mail,
+  Phone,
+  Briefcase,
+  Shield,
+  Trash2,
+  Edit2,
+  LayoutGrid,
+  List,
   Award,
   Zap
 } from 'lucide-react';
 import { playChime, playSuccess } from '../utils/audio';
 import { useModuleTheme } from '../utils/useModuleTheme';
 
-export default function OperativesView({ 
-  operatives, 
-  setOperatives, 
-  companyConfig, 
-  addAuditLog, 
-  searchQuery 
+export default function OperativesView({
+  operatives,
+  setOperatives,
+  companyConfig,
+  addAuditLog,
+  searchQuery
 }) {
   const { style: moduleThemeStyle } = useModuleTheme('operatives', companyConfig.moduleThemes);
   const [selectedDept, setSelectedDept] = useState('All');
@@ -34,7 +34,7 @@ export default function OperativesView({
   const [formData, setFormData] = useState({
     name: '',
     role: '',
-    rank: 'Jonin Commander',
+    rank: 'Manager',
     department: 'Operations & Tactics',
     email: '',
     phone: '',
@@ -65,7 +65,7 @@ export default function OperativesView({
     setFormData({
       name: '',
       role: 'Tactical Operations Specialist',
-      rank: 'Jonin Commander',
+      rank: 'Manager',
       department: 'Operations & Tactics',
       email: '',
       phone: '+81 90-7777-KUNAI',
@@ -159,7 +159,7 @@ export default function OperativesView({
             Clan Operatives & Human Resources
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '13.5px' }}>
-            Elite shinobi roster, command hierarchy, mission assignments, and department payroll.
+            Engineering directory, leadership hierarchy, sprint assignments, and team payroll overview.
           </p>
         </div>
 
@@ -183,9 +183,9 @@ export default function OperativesView({
             </button>
           </div>
 
-          <button 
+          <button
             id="enlist-operative-btn"
-            className="btn-primary" 
+            className="btn-primary"
             onClick={openAddModal}
           >
             <Plus size={16} />
@@ -195,7 +195,7 @@ export default function OperativesView({
       </div>
 
       {/* Stats bar */}
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <div className="kpi-grid kpi-grid-3">
         <div className="kpi-card">
           <div className="kpi-title">Total Active Roster</div>
           <div className="kpi-value">{operatives.length} Specialists</div>
@@ -251,16 +251,16 @@ export default function OperativesView({
       {viewMode === 'grid' ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '18px' }}>
           {filtered.map(op => {
-            const isMastermind = op.rank.includes('Mastermind') || op.rank.includes('Kage');
+            const isMastermind = op.rank.includes('Executive') || op.rank.includes('CTO');
 
             return (
-              <div 
-                key={op.id} 
-                className="glass-panel" 
-                style={{ 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  gap: 14, 
+              <div
+                key={op.id}
+                className="glass-panel"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 14,
                   position: 'relative',
                   border: isMastermind ? '1px solid var(--accent-crimson)' : '1px solid var(--border-subtle)',
                   boxShadow: isMastermind ? '0 0 20px var(--accent-crimson-glow)' : 'var(--glass-shadow)'
@@ -268,16 +268,16 @@ export default function OperativesView({
               >
                 {/* Header card info */}
                 <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-                  <img 
-                    src={op.avatar || '/anime/obito_avatar.jpg'} 
+                  <img
+                    src={op.avatar || '/sdm_logo.svg'}
                     alt={op.name}
-                    style={{ 
-                      width: 58, 
-                      height: 58, 
-                      borderRadius: 'var(--radius-md)', 
+                    style={{
+                      width: 58,
+                      height: 58,
+                      borderRadius: 'var(--radius-md)',
                       objectFit: 'cover',
                       border: isMastermind ? '2px solid var(--accent-crimson)' : '1px solid var(--border-accent)'
-                    }} 
+                    }}
                   />
                   <div style={{ flex: 1, overflow: 'hidden' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -314,13 +314,13 @@ export default function OperativesView({
                 {/* Skills tags */}
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
                   {op.skills && op.skills.map(skill => (
-                    <span 
+                    <span
                       key={skill}
-                      style={{ 
-                        fontSize: '11px', 
-                        background: 'var(--bg-input)', 
-                        padding: '2px 8px', 
-                        borderRadius: 4, 
+                      style={{
+                        fontSize: '11px',
+                        background: 'var(--bg-input)',
+                        padding: '2px 8px',
+                        borderRadius: 4,
                         border: '1px solid var(--border-subtle)',
                         color: 'var(--text-secondary)'
                       }}
@@ -340,8 +340,8 @@ export default function OperativesView({
                   </div>
 
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button 
-                      className="action-icon-btn" 
+                    <button
+                      className="action-icon-btn"
                       style={{ width: 30, height: 30 }}
                       onClick={() => openEditModal(op)}
                       title="Edit Dossier"
@@ -349,8 +349,8 @@ export default function OperativesView({
                       <Edit2 size={13} />
                     </button>
                     {!isMastermind && (
-                      <button 
-                        className="action-icon-btn" 
+                      <button
+                        className="action-icon-btn"
                         style={{ width: 30, height: 30, color: 'var(--accent-crimson)' }}
                         onClick={() => handleDeleteOperative(op.id, op.name)}
                         title="Discharge"
@@ -385,9 +385,9 @@ export default function OperativesView({
                   <tr key={op.id}>
                     <td data-label="Operative">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <img 
-                          src={op.avatar || '/anime/obito_avatar.jpg'} 
-                          alt={op.name} 
+                        <img
+                          src={op.avatar || '/sdm_logo.svg'}
+                          alt={op.name}
                           style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover' }}
                         />
                         <div>
@@ -412,7 +412,7 @@ export default function OperativesView({
                     </td>
                     <td data-label="Actions" style={{ textAlign: 'right' }}>
                       <div style={{ display: 'inline-flex', gap: 6 }}>
-                        <button 
+                        <button
                           className="action-icon-btn"
                           style={{ width: 30, height: 30 }}
                           onClick={() => openEditModal(op)}
@@ -435,7 +435,7 @@ export default function OperativesView({
           <div className="modal-content">
             <div className="modal-header">
               <h3>{editingOperative ? 'Modify Operative Dossier' : 'Enlist New Clan Operative'}</h3>
-              <button 
+              <button
                 onClick={() => setShowAddModal(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '20px', cursor: 'pointer' }}
               >
@@ -448,8 +448,8 @@ export default function OperativesView({
                 <div className="form-row">
                   <div className="form-group">
                     <label>Operative Full Name</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       className="form-control"
                       value={formData.name}
@@ -458,17 +458,18 @@ export default function OperativesView({
                   </div>
 
                   <div className="form-group">
-                    <label>Assigned Rank</label>
-                    <select 
+                    <label>Role Level / Title Tier</label>
+                    <select
                       className="form-control"
                       value={formData.rank}
                       onChange={(e) => setFormData({ ...formData, rank: e.target.value })}
                     >
-                      <option value="Jonin Commander">Jonin Commander</option>
-                      <option value="Special Jonin">Special Jonin</option>
-                      <option value="Chunin Strategist">Chunin Strategist</option>
-                      <option value="Academy Tech Specialist">Academy Tech Specialist</option>
-                      <option value="Kage / Mastermind">Kage / Mastermind</option>
+                      <option value="Executive Lead">Executive Lead</option>
+                      <option value="Manager">Manager</option>
+                      <option value="Principal Engineer">Principal Engineer</option>
+                      <option value="Senior Lead">Senior Lead</option>
+                      <option value="Senior Engineer">Senior Engineer</option>
+                      <option value="Software Engineer">Software Engineer</option>
                     </select>
                   </div>
                 </div>
@@ -476,7 +477,7 @@ export default function OperativesView({
                 <div className="form-row">
                   <div className="form-group">
                     <label>Department</label>
-                    <select 
+                    <select
                       className="form-control"
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
@@ -489,8 +490,8 @@ export default function OperativesView({
 
                   <div className="form-group">
                     <label>Functional Role / Title</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       className="form-control"
                       placeholder="e.g. Lead Infiltration Architect"
@@ -503,8 +504,8 @@ export default function OperativesView({
                 <div className="form-row">
                   <div className="form-group">
                     <label>Email Address</label>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       required
                       className="form-control"
                       value={formData.email}
@@ -514,8 +515,8 @@ export default function OperativesView({
 
                   <div className="form-group">
                     <label>Salary ({companyConfig.currency})</label>
-                    <input 
-                      type="number" 
+                    <input
+                      type="number"
                       min="0"
                       className="form-control"
                       value={formData.salary}
@@ -526,8 +527,8 @@ export default function OperativesView({
 
                 <div className="form-group">
                   <label>Skills & Jutsus (Comma separated)</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     className="form-control"
                     placeholder="e.g. Fire Style, Encryption, Quantum Mechanics"
                     value={formData.skills}
@@ -537,8 +538,8 @@ export default function OperativesView({
 
                 <div className="form-group">
                   <label>Avatar Image URL</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     className="form-control"
                     value={formData.avatar}
                     onChange={(e) => setFormData({ ...formData, avatar: e.target.value })}
@@ -547,15 +548,15 @@ export default function OperativesView({
               </div>
 
               <div className="modal-footer">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="btn-secondary"
                   onClick={() => setShowAddModal(false)}
                 >
                   Cancel
                 </button>
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   className="btn-primary"
                   id="save-operative-submit-btn"
                 >

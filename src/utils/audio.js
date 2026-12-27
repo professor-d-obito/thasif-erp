@@ -1,30 +1,27 @@
-// Web Audio API Synthesizer for Kamui ERP SFX
-let audioCtx = null;
+// Web Audio API Synthesizer for SDM ERP UI Feedback
+// Lightweight, dependency-free professional audio cues
+
 let soundEnabled = true;
 
-function getAudioContext() {
-  if (!audioCtx && typeof window !== 'undefined') {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) {
-      audioCtx = new AudioContext();
-    }
-  }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-  return audioCtx;
+export function toggleSound() {
+  soundEnabled = !soundEnabled;
+  return soundEnabled;
 }
 
 export function isSoundEnabled() {
   return soundEnabled;
 }
 
-export function toggleSound() {
-  soundEnabled = !soundEnabled;
-  if (soundEnabled) {
-    playChime();
+function getAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!window._sdmAudioCtx) {
+    window._sdmAudioCtx = new AudioCtx();
   }
-  return soundEnabled;
+  if (window._sdmAudioCtx.state === 'suspended') {
+    window._sdmAudioCtx.resume().catch(() => {});
+  }
+  return window._sdmAudioCtx;
 }
 
 export function playChime() {
@@ -34,21 +31,41 @@ export function playChime() {
     if (!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12); // A5
-
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
     osc.connect(gain);
     gain.connect(ctx.destination);
-
     osc.start();
-    osc.stop(ctx.currentTime + 0.25);
-  } catch (e) {
-    // Ignore audio errors
+    osc.stop(ctx.currentTime + 0.15);
+  } catch {
+    // ignore audio restrictions
+  }
+}
+
+export function playSuccess() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+      gain.gain.setValueAtTime(0.07, now + idx * 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.2);
+    });
+  } catch {
+    // ignore audio restrictions
   }
 }
 
@@ -59,46 +76,16 @@ export function playKamuiWarp() {
     if (!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(440, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.3);
-
-    gain.gain.setValueAtTime(0.12, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
     osc.connect(gain);
     gain.connect(ctx.destination);
-
     osc.start();
-    osc.stop(ctx.currentTime + 0.35);
-  } catch (e) {
-    // Ignore audio errors
-  }
-}
-
-export function playSuccess() {
-  if (!soundEnabled) return;
-  try {
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.08);
-      
-      gain.gain.setValueAtTime(0.08, now + i * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.2);
-      
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + i * 0.08);
-      osc.stop(now + i * 0.08 + 0.2);
-    });
-  } catch (e) {
-    // Ignore audio errors
+    osc.stop(ctx.currentTime + 0.28);
+  } catch {
+    // ignore audio restrictions
   }
 }

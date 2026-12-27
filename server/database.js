@@ -1,5 +1,5 @@
 /**
- * Vertex Work Stadium ERP // Relational Database Engine
+ * SDM Software Solutions ERP // Relational Database Engine
  * Supports SQLite (local zero-config, ACID compliant) and PostgreSQL (via DATABASE_URL).
  * Initializes all enterprise ERP relational tables, indexes, and seeds initial data.
  */

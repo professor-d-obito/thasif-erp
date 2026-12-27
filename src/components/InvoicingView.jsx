@@ -37,9 +37,9 @@ export default function InvoicingView({
     dueDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
     status: 'Pending',
     items: [
-      { description: 'Kamui Spatial Storage Node v4', quantity: 2, unitPrice: 2850, amount: 5700 }
+      { description: 'Cloud Infrastructure & API Audit', quantity: 2, unitPrice: 2850, amount: 5700 }
     ],
-    notes: 'Payment required via Subspace Wire or Konoha Bank Transfer.'
+    notes: 'Payment due via corporate ACH or wire transfer.'
   });
 
   const statuses = ['All', 'Paid', 'Pending', 'Draft', 'Overdue'];
@@ -73,7 +73,7 @@ export default function InvoicingView({
       items: [
         { description: 'Chakra Tech Tactical Hardware', quantity: 1, unitPrice: 1500, amount: 1500 }
       ],
-      notes: 'Standard payment terms: Net 14 Days. Authenticated by Professor D Obito.'
+      notes: 'Standard payment terms: Net 14 Days. Issued by SDM Software Solutions.'
     });
     setShowCreateModal(true);
   };
@@ -158,7 +158,7 @@ export default function InvoicingView({
       amount: inv.total,
       reference: inv.id,
       description: `Settlement for Invoice ${inv.id} - ${inv.client}`,
-      account: 'Kamui Vault Alpha'
+      account: 'SDM Operating Account'
     });
 
     addAuditLog({
@@ -207,7 +207,7 @@ export default function InvoicingView({
       </div>
 
       {/* KPI Stats Bar */}
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+      <div className="kpi-grid kpi-grid-3">
         <div className="kpi-card">
           <div className="kpi-title">Total Billed Lifetime</div>
           <div className="kpi-value">
@@ -387,7 +387,7 @@ export default function InvoicingView({
                       type="text" 
                       required
                       className="form-control"
-                      placeholder="e.g. Leaf Shinobi Tech Corp"
+                      placeholder="e.g. Northstar FinTech Group"
                       value={formData.client}
                       onChange={(e) => setFormData({ ...formData, client: e.target.value })}
                     />
@@ -459,7 +459,7 @@ export default function InvoicingView({
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {formData.items.map((item, idx) => (
-                      <div key={idx} style={{ display: 'grid', gridTemplateColumns: '3fr 1fr 1.5fr 1.5fr auto', gap: 8, alignItems: 'center' }}>
+                      <div key={idx} className="invoice-item-grid-row">
                         <input 
                           type="text" 
                           required
@@ -627,7 +627,7 @@ export default function InvoicingView({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #e2e8f0', paddingBottom: '24px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   <img 
-                    src={companyConfig.logoUrl || '/anime/obito_avatar.jpg'} 
+                    src={companyConfig.logoUrl || '/sdm_logo.svg'} 
                     alt="Logo" 
                     style={{ width: 64, height: 64, borderRadius: 8, objectFit: 'cover', border: '2px solid #ff2a5f' }}
                   />
@@ -639,7 +639,7 @@ export default function InvoicingView({
                       {companyConfig.subtitle}
                     </div>
                     <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: 2 }}>
-                      Grand Mastermind: {companyConfig.leader}
+                      Authorized By: {companyConfig.leader}
                     </div>
                   </div>
                 </div>
@@ -661,7 +661,7 @@ export default function InvoicingView({
               </div>
 
               {/* Billed To */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', margin: '24px 0' }}>
+              <div className="form-grid-responsive" style={{ gap: '24px', margin: '24px 0' }}>
                 <div>
                   <div style={{ fontSize: '11px', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 700, letterSpacing: '0.8px' }}>
                     BILLED TO:
@@ -673,7 +673,7 @@ export default function InvoicingView({
                     {viewingInvoice.clientEmail}
                   </div>
                   <div style={{ fontSize: '13px', color: '#64748b', marginTop: 2 }}>
-                    {viewingInvoice.clientAddress || 'Global Shinobi Outpost'}
+                    {viewingInvoice.clientAddress || 'Client Headquarters'}
                   </div>
                 </div>
 
@@ -754,7 +754,7 @@ export default function InvoicingView({
                 </div>
               </div>
 
-              {/* Mastermind Seal & Signoff */}
+              {/* Official Company Signoff */}
               <div style={{ 
                 marginTop: '40px', 
                 paddingTop: '24px', 
@@ -765,10 +765,10 @@ export default function InvoicingView({
               }}>
                 <div>
                   <div style={{ fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>
-                    Official Mastermind Clearance
+                    Authorized SDM Sign-Off
                   </div>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#e11d48', marginTop: 4, fontFamily: 'var(--font-display)' }}>
-                    PROFESSOR D OBITO // SEALED
+                    SDM SOFTWARE SOLUTIONS // VERIFIED
                   </div>
                   <div style={{ fontSize: '11px', color: '#64748b' }}>
                     {viewingInvoice.notes || 'Authenticated under Crimson Protocol.'}
@@ -788,7 +788,7 @@ export default function InvoicingView({
                   color: '#e11d48',
                   boxShadow: '0 0 10px rgba(225, 29, 72, 0.2)'
                 }}>
-                  <div style={{ fontSize: '9px', fontWeight: 900 }}>KAMUI</div>
+                  <div style={{ fontSize: '9px', fontWeight: 900 }}>SDM</div>
                   <div style={{ fontSize: '14px', fontWeight: 900 }}>D.O</div>
                   <div style={{ fontSize: '8px', fontWeight: 700 }}>CERTIFIED</div>
                 </div>

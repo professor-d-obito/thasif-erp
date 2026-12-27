@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  Layers, 
-  Plus, 
-  Trash2, 
-  Edit3, 
-  Check, 
-  ArrowRight, 
-  Code, 
-  Table, 
+import {
+  Layers,
+  Plus,
+  Trash2,
+  Edit3,
+  Check,
+  ArrowRight,
+  Code,
+  Table,
   PlusCircle,
   HelpCircle,
   Activity,
@@ -23,12 +23,12 @@ import {
 } from 'lucide-react';
 import { playChime, playSuccess } from '../utils/audio';
 
-export default function CustomModuleBuilderView({ 
-  customModules = [], 
-  setCustomModules = () => {}, 
-  companyConfig = {}, 
-  addAuditLog = () => {},
-  setActiveTab = () => {}
+export default function CustomModuleBuilderView({
+  customModules = [],
+  setCustomModules = () => { },
+  companyConfig = {},
+  addAuditLog = () => { },
+  setActiveTab = () => { }
 }) {
   const [activeStudioTab, setActiveStudioTab] = useState('topology'); // 'topology' | 'components' | 'diagnostics'
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -128,12 +128,12 @@ export default function CustomModuleBuilderView({
       ...prev,
       fields: [
         ...prev.fields,
-        { 
-          key: `field_${prev.fields.length + 1}`, 
-          label: `Custom Field ${prev.fields.length + 1}`, 
-          type: 'text', 
-          required: false, 
-          options: [] 
+        {
+          key: `field_${prev.fields.length + 1}`,
+          label: `Custom Field ${prev.fields.length + 1}`,
+          type: 'text',
+          required: false,
+          options: []
         }
       ]
     }));
@@ -178,7 +178,7 @@ export default function CustomModuleBuilderView({
       slug,
       icon: moduleForm.icon,
       category: moduleForm.category,
-      description: moduleForm.description || `Custom business process component managed under Work Stadium Module Studio`,
+      description: moduleForm.description || `Custom software tracking module managed under SDM Tracker Studio`,
       fields: moduleForm.fields,
       records: [
         {
@@ -246,15 +246,15 @@ export default function CustomModuleBuilderView({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ 
-              width: 36, 
-              height: 36, 
-              borderRadius: '8px', 
-              background: 'rgba(56, 189, 248, 0.15)', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              color: 'var(--accent-cyan)' 
+            <div style={{
+              width: 36,
+              height: 36,
+              borderRadius: '8px',
+              background: 'rgba(56, 189, 248, 0.15)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--accent-cyan)'
             }}>
               <Workflow size={22} />
             </div>
@@ -268,14 +268,14 @@ export default function CustomModuleBuilderView({
             </div>
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '13px', marginTop: 8, maxWidth: '800px', lineHeight: 1.5 }}>
-            Module Studio refers to a centralized architecture within the ERP where various business processes 
-            and operational components are unified and managed. Review live pipeline topologies, monitor subsystem health, 
+            Module Studio refers to a centralized architecture within the ERP where various business processes
+            and operational components are unified and managed. Review live pipeline topologies, monitor subsystem health,
             and architect extensible data entities.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: 10 }}>
-          <button 
+          <button
             id="run-studio-diagnostics-btn"
             className="btn-secondary"
             onClick={handleRunDiagnostics}
@@ -286,9 +286,9 @@ export default function CustomModuleBuilderView({
             <span>{diagnosticsRunning ? 'Running Integrity Check...' : 'Run Studio Diagnostics'}</span>
           </button>
 
-          <button 
+          <button
             id="architect-new-module-btn"
-            className="btn-primary" 
+            className="btn-primary"
             onClick={() => { playChime(); setShowCreateModal(true); }}
             style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '12px' }}
           >
@@ -358,11 +358,11 @@ export default function CustomModuleBuilderView({
 
       {/* Diagnostics Alert Result Banner */}
       {diagnosticResult && (
-        <div 
-          className="glass-panel" 
-          style={{ 
-            marginTop: 14, 
-            background: 'rgba(16, 185, 129, 0.08)', 
+        <div
+          className="glass-panel"
+          style={{
+            marginTop: 14,
+            background: 'rgba(16, 185, 129, 0.08)',
             border: '1px solid rgba(16, 185, 129, 0.4)',
             padding: '14px 18px',
             display: 'flex',
@@ -384,8 +384,8 @@ export default function CustomModuleBuilderView({
               </div>
             </div>
           </div>
-          <button 
-            className="btn-secondary" 
+          <button
+            className="btn-secondary"
             style={{ fontSize: '11px', padding: '4px 10px' }}
             onClick={() => setDiagnosticResult(null)}
           >
@@ -419,27 +419,27 @@ export default function CustomModuleBuilderView({
       {activeStudioTab === 'topology' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 14 }}>
           {unifiedProcesses.map(proc => (
-            <div 
-              key={proc.id} 
-              className="glass-panel" 
-              style={{ 
-                padding: '18px 20px', 
+            <div
+              key={proc.id}
+              className="glass-panel"
+              style={{
+                padding: '18px 20px',
                 border: '1px solid var(--border-subtle)',
                 transition: 'all 0.2s ease'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div style={{ 
-                    width: 40, 
-                    height: 40, 
-                    borderRadius: '8px', 
-                    background: 'rgba(56, 189, 248, 0.1)', 
+                  <div style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: '8px',
+                    background: 'rgba(56, 189, 248, 0.1)',
                     border: '1px solid rgba(56, 189, 248, 0.25)',
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center', 
-                    color: 'var(--accent-cyan)' 
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'var(--accent-cyan)'
                   }}>
                     <Server size={20} />
                   </div>
@@ -485,13 +485,13 @@ export default function CustomModuleBuilderView({
                     Unified Components:
                   </span>
                   {proc.components.map((comp, idx) => (
-                    <span 
+                    <span
                       key={idx}
-                      style={{ 
-                        fontSize: '11px', 
-                        background: 'var(--bg-input)', 
-                        padding: '3px 8px', 
-                        borderRadius: 4, 
+                      style={{
+                        fontSize: '11px',
+                        background: 'var(--bg-input)',
+                        padding: '3px 8px',
+                        borderRadius: 4,
                         border: '1px solid var(--border-subtle)',
                         color: 'var(--text-primary)',
                         fontFamily: 'var(--font-mono)'
@@ -523,8 +523,8 @@ export default function CustomModuleBuilderView({
               <p style={{ color: 'var(--text-secondary)', fontSize: '13px', maxWidth: '500px', margin: '6px auto 18px auto' }}>
                 Architect dynamic relational data tables, tracking matrices, or specialized operational registers within the unified Module Studio architecture.
               </p>
-              <button 
-                className="btn-primary" 
+              <button
+                className="btn-primary"
                 onClick={() => { playChime(); setShowCreateModal(true); }}
                 style={{ fontSize: '12px' }}
               >
@@ -538,16 +538,16 @@ export default function CustomModuleBuilderView({
                 <div key={mod.id} className="glass-panel" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{ 
-                        width: 38, 
-                        height: 38, 
-                        borderRadius: 'var(--radius-md)', 
-                        background: 'rgba(56, 189, 248, 0.12)', 
+                      <div style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: 'var(--radius-md)',
+                        background: 'rgba(56, 189, 248, 0.12)',
                         border: '1px solid rgba(56, 189, 248, 0.3)',
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        justifyContent: 'center', 
-                        color: 'var(--accent-cyan)' 
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: 'var(--accent-cyan)'
                       }}>
                         <Layers size={18} />
                       </div>
@@ -582,13 +582,13 @@ export default function CustomModuleBuilderView({
                     </div>
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                       {mod.fields.map(f => (
-                        <span 
-                          key={f.key} 
-                          style={{ 
-                            fontSize: '11px', 
-                            background: 'var(--bg-input)', 
-                            padding: '2px 8px', 
-                            borderRadius: 4, 
+                        <span
+                          key={f.key}
+                          style={{
+                            fontSize: '11px',
+                            background: 'var(--bg-input)',
+                            padding: '2px 8px',
+                            borderRadius: 4,
                             border: '1px solid var(--border-subtle)',
                             color: 'var(--text-primary)',
                             fontFamily: 'var(--font-mono)'
@@ -602,9 +602,9 @@ export default function CustomModuleBuilderView({
 
                   {/* Launch Table Button */}
                   <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 12, marginTop: 'auto' }}>
-                    <button 
+                    <button
                       id={`launch-module-${mod.id}-btn`}
-                      className="btn-secondary" 
+                      className="btn-secondary"
                       style={{ width: '100%', justifyContent: 'center' }}
                       onClick={() => {
                         playChime();
@@ -628,7 +628,7 @@ export default function CustomModuleBuilderView({
           <div className="modal-content" style={{ maxWidth: '780px' }}>
             <div className="modal-header">
               <h3>Architect New Unified Operational Component</h3>
-              <button 
+              <button
                 onClick={() => setShowCreateModal(false)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '20px', cursor: 'pointer' }}
               >
@@ -641,8 +641,8 @@ export default function CustomModuleBuilderView({
                 <div className="form-row">
                   <div className="form-group">
                     <label>Component Display Name</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       className="form-control"
                       placeholder="e.g. VIP Box Management, Turnstile Telemetry, Stadium Catering Log"
@@ -653,7 +653,7 @@ export default function CustomModuleBuilderView({
 
                   <div className="form-group">
                     <label>Process Category</label>
-                    <select 
+                    <select
                       className="form-control"
                       value={moduleForm.category}
                       onChange={(e) => setModuleForm({ ...moduleForm, category: e.target.value })}
@@ -667,8 +667,8 @@ export default function CustomModuleBuilderView({
 
                 <div className="form-group">
                   <label>Operational Purpose / Description</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     className="form-control"
                     placeholder="Brief description of this component's role in the centralized architecture..."
                     value={moduleForm.description}
@@ -688,9 +688,9 @@ export default function CustomModuleBuilderView({
                       </p>
                     </div>
 
-                    <button 
-                      type="button" 
-                      className="btn-secondary" 
+                    <button
+                      type="button"
+                      className="btn-secondary"
                       style={{ fontSize: '11px', padding: '4px 10px' }}
                       onClick={addFieldRow}
                     >
@@ -700,18 +700,18 @@ export default function CustomModuleBuilderView({
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {moduleForm.fields.map((field, idx) => (
-                      <div key={idx} style={{ 
-                        background: 'var(--bg-input)', 
-                        padding: '12px', 
-                        borderRadius: 'var(--radius-md)', 
+                      <div key={idx} style={{
+                        background: 'var(--bg-input)',
+                        padding: '12px',
+                        borderRadius: 'var(--radius-md)',
                         border: '1px solid var(--border-subtle)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: 8
                       }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '2.5fr 2fr 1.5fr auto', gap: 8, alignItems: 'center' }}>
-                          <input 
-                            type="text" 
+                        <div className="builder-field-grid-row">
+                          <input
+                            type="text"
                             required
                             className="form-control"
                             placeholder="Field Label (e.g. Turnstile Sensor ID)"
@@ -719,7 +719,7 @@ export default function CustomModuleBuilderView({
                             onChange={(e) => updateFieldProperty(idx, 'label', e.target.value)}
                           />
 
-                          <select 
+                          <select
                             className="form-control"
                             value={field.type}
                             onChange={(e) => updateFieldProperty(idx, 'type', e.target.value)}
@@ -732,7 +732,7 @@ export default function CustomModuleBuilderView({
                           </select>
 
                           <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '12px', color: 'var(--text-secondary)', cursor: 'pointer' }}>
-                            <input 
+                            <input
                               type="checkbox"
                               checked={field.required}
                               onChange={(e) => updateFieldProperty(idx, 'required', e.target.checked)}
@@ -740,8 +740,8 @@ export default function CustomModuleBuilderView({
                             Required
                           </label>
 
-                          <button 
-                            type="button" 
+                          <button
+                            type="button"
                             className="action-icon-btn"
                             style={{ width: 30, height: 30, color: 'var(--accent-crimson)' }}
                             onClick={() => removeFieldRow(idx)}
@@ -754,8 +754,8 @@ export default function CustomModuleBuilderView({
                         {field.type === 'select' && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Dropdown Options:</span>
-                            <input 
-                              type="text" 
+                            <input
+                              type="text"
                               className="form-control"
                               style={{ padding: '6px 10px', fontSize: '12px' }}
                               placeholder="Comma-separated: Option 1, Option 2, Option 3"
@@ -771,15 +771,15 @@ export default function CustomModuleBuilderView({
               </div>
 
               <div className="modal-footer">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="btn-secondary"
                   onClick={() => setShowCreateModal(false)}
                 >
                   Cancel
                 </button>
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   className="btn-primary"
                   id="deploy-custom-module-submit-btn"
                 >

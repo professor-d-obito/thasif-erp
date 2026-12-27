@@ -77,7 +77,7 @@ export default function MobileBottomTabBar({
             <span className="mobile-tab-badge">{inventoryCount}</span>
           )}
         </div>
-        <span className="mobile-tab-label">Stadium Stock</span>
+        <span className="mobile-tab-label">Assets</span>
       </button>
 
       {/* 4. Corporate Drive / Notes Tab */}

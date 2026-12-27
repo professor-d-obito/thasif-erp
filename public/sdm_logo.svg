@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="appleBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E8BFF"/>
+      <stop offset="100%" stop-color="#0066CC"/>
+    </linearGradient>
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS Squircle Icon Base -->
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#appleBlue)"/>
+  <rect x="4" y="4" width="112" height="56" rx="26" fill="url(#topSheen)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Minimal SDM Monogram -->
+  <text x="60" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, SF Pro Display, Inter, sans-serif" font-weight="700" font-size="33" letter-spacing="-0.5" fill="#FFFFFF">SDM</text>
+  <rect x="42" y="79" width="36" height="3" rx="1.5" fill="rgba(255,255,255,0.55)"/>
+</svg>

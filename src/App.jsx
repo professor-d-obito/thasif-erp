@@ -16,6 +16,7 @@ import CustomModuleBuilderView from './components/CustomModuleBuilderView';
 import CustomModuleDataView from './components/CustomModuleDataView';
 import RolesAndAuditView from './components/RolesAndAuditView';
 import SettingsBackupView from './components/SettingsBackupView';
+import ExerciseView from './components/ExerciseView';
 import MobileBottomTabBar from './components/MobileBottomTabBar';
 
 import {
@@ -42,20 +43,20 @@ import { supabase, isSupabaseConfigured } from './utils/supabaseClient';
 import { BellRing, AlertTriangle, CheckCircle, ShieldAlert, X, Clock, Users, Crown, LogOut } from 'lucide-react';
 
 const STORAGE_KEYS = {
-  CONFIG: 'kamui_erp_config_v1',
-  INVENTORY: 'kamui_erp_inventory_v1',
-  INVOICES: 'kamui_erp_invoices_v1',
-  TRANSACTIONS: 'kamui_erp_transactions_v1',
-  OPERATIVES: 'kamui_erp_operatives_v1',
-  PROJECTS: 'kamui_erp_projects_v1',
-  TASKS: 'kamui_erp_tasks_v1',
-  NOTES: 'kamui_erp_notes_v1',
-  REMINDERS: 'kamui_erp_reminders_v1',
-  RBAC: 'kamui_erp_rbac_matrix_v1',
-  GDRIVE: 'kamui_erp_gdrive_auth_v1',
-  MODULES: 'kamui_erp_custom_modules_v1',
-  AUDIT: 'kamui_erp_audit_logs_v1',
-  STAFF: 'kamui_erp_staff_accounts_v1',
+  CONFIG: 'sdm_erp_config_v1',
+  INVENTORY: 'sdm_erp_inventory_v1',
+  INVOICES: 'sdm_erp_invoices_v1',
+  TRANSACTIONS: 'sdm_erp_transactions_v1',
+  OPERATIVES: 'sdm_erp_operatives_v1',
+  PROJECTS: 'sdm_erp_projects_v1',
+  TASKS: 'sdm_erp_tasks_v1',
+  NOTES: 'sdm_erp_notes_v1',
+  REMINDERS: 'sdm_erp_reminders_v1',
+  RBAC: 'sdm_erp_rbac_matrix_v1',
+  GDRIVE: 'sdm_erp_gdrive_auth_v1',
+  MODULES: 'sdm_erp_custom_modules_v1',
+  AUDIT: 'sdm_erp_audit_logs_v1',
+  STAFF: 'sdm_erp_staff_accounts_v1',
 };
 
 function loadStorage(key, fallback) {
@@ -102,7 +103,7 @@ export default function App() {
   const [driveAuth, setDriveAuth] = useState(() => 
     loadStorage(STORAGE_KEYS.GDRIVE, { 
       isAuthenticated: false, 
-      email: companyConfig.googleAccountEmail || 'obito.d.mastermind@gmail.com', 
+      email: companyConfig.googleAccountEmail || 'ops@sdmsoftware.com', 
       token: '' 
     })
   );
@@ -128,7 +129,7 @@ export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Menu open/close state
   const [isSidebarPinned, setIsSidebarPinned] = useState(() => {
     try {
-      return localStorage.getItem('kamui_erp_sidebar_pinned') === 'true';
+      return localStorage.getItem('sdm_erp_sidebar_pinned') === 'true';
     } catch {
       return false;
     }
@@ -138,7 +139,7 @@ export default function App() {
   // Save pinned preference
   useEffect(() => {
     try {
-      localStorage.setItem('kamui_erp_sidebar_pinned', isSidebarPinned ? 'true' : 'false');
+      localStorage.setItem('sdm_erp_sidebar_pinned', isSidebarPinned ? 'true' : 'false');
     } catch {
       // ignore
     }
@@ -190,7 +191,7 @@ export default function App() {
     // Security Sanitization: Never persist plaintext adminPassword into localStorage
     const { adminPassword, ...safeConfig } = companyConfig;
     localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(safeConfig));
-    document.documentElement.setAttribute('data-theme', companyConfig.theme || 'kamui-dark');
+    document.documentElement.setAttribute('data-theme', companyConfig.theme || 'macos-light');
   }, [companyConfig]);
 
   useEffect(() => {
@@ -392,7 +393,7 @@ export default function App() {
       });
 
       if (update.name) {
-        document.title = `${update.name} // Work Stadium ERP`;
+        document.title = `${update.name} — SDM Software ERP`;
       }
       if (update.theme) {
         document.documentElement.setAttribute('data-theme', update.theme);
@@ -606,7 +607,7 @@ export default function App() {
     playKamuiWarp();
     const fullState = {
       exportTimestamp: new Date().toISOString(),
-      system: 'Kamui ERP // Crimson Protocol',
+      system: 'SDM Software Solutions ERP',
       leader: companyConfig.leader,
       config: companyConfig,
       inventory,
@@ -626,7 +627,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `kamui_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `sdm_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
 
@@ -681,11 +682,12 @@ export default function App() {
     setStaffAccounts(INITIAL_STAFF_ACCOUNTS);
     localStorage.clear();
     setActiveTab('dashboard');
-    alert('ERP has been re-synchronized to Professor D Obito factory specifications!');
+    alert('SDM ERP has been reset to factory defaults!');
   };
 
   // 2.4 Route Guard Check: Determines if active role has permission to view activeTab
   const hasAccessToTab = (tabKey) => {
+    if (tabKey === 'exercise') return true;
     const isCustom = tabKey.startsWith('custom-') || tabKey === 'module-builder';
     const checkKey = isCustom ? 'customModules' : tabKey;
 
@@ -751,7 +753,7 @@ export default function App() {
                   if (!isStaff) {
                     setCompanyConfig(prev => ({
                       ...prev,
-                      currentRole: 'Alexander Vance (Chief Executive Director)'
+                      currentRole: 'SDM Admin (Managing Director & CTO)'
                     }));
                   }
                   setActiveTab('dashboard');
@@ -783,6 +785,14 @@ export default function App() {
           isStaff={isStaff}
           currentStaffAccount={currentStaffAccount}
           rolePermissions={rolePermissions}
+        />
+      );
+    }
+    if (activeTab === 'exercise') {
+      return (
+        <ExerciseView 
+          companyConfig={companyConfig}
+          addAuditLog={addAuditLog}
         />
       );
     }
@@ -975,7 +985,7 @@ export default function App() {
   };
 
   // Authentication & Session Handlers
-  const handleLoginSuccess = ({ username, role, isStaff: staffFlag, account }) => {
+  const handleLoginSuccess = ({ username, role, isStaff: staffFlag, account, authMethod = 'Password' }) => {
     setIsSimulatedSession(false);
     setIsStaff(Boolean(staffFlag));
     setCurrentStaffAccount(account || null);
@@ -986,10 +996,18 @@ export default function App() {
     }));
     addAuditLog({
       user: username,
-      action: staffFlag ? 'STAFF_AUTHENTICATION' : 'OWNER_AUTHENTICATION',
-      details: `${staffFlag ? 'Staff Member' : 'Business Owner Mastermind'} ${username} logged in successfully (${role})`
+      action: staffFlag ? 'STAFF_AUTHENTICATION' : 'ADMIN_AUTHENTICATION',
+      details: `${staffFlag ? 'Team Member' : 'Super Admin'} ${username} signed in via ${authMethod} (${role})`
     });
     setAuthStage('authenticated');
+  };
+
+  const handleAccessRequest = (reqData) => {
+    addAuditLog({
+      user: reqData.name,
+      action: 'ACCESS_REQUEST_SUBMITTED',
+      details: `New onboarding request: ${reqData.email} (${reqData.department} — ${reqData.role}). ${reqData.reason || ''}`
+    });
   };
 
   const handleLogout = () => {
@@ -1031,13 +1049,14 @@ export default function App() {
         onReplayLoading={handleReplayLoading}
         companyConfig={companyConfig}
         staffAccounts={staffAccounts}
+        onRequestAccess={handleAccessRequest}
       />
     );
   }
 
   // Step 3: Authenticated ERP Command Suite
   return (
-    <div className="app-container" id="kamui-erp-root">
+    <div className={`app-container ${companyConfig.theme === 'macos-light' ? 'sdm-theme-light' : ''}`} id="sdm-erp-root">
       {/* 2.3 Floating Banner Alerts Ticker for Triggered Reminders */}
       {activeAlerts.length > 0 && (
         <div 

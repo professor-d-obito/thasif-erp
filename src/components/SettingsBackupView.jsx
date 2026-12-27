@@ -53,13 +53,11 @@ const DEFAULT_TILE_NAMES = {
 };
 
 const THEME_OPTIONS = [
-  { id: 'stadium-cobalt', label: 'Stadium Cobalt (Classic Arena)', color: '#38bdf8', secondary: '#1e40af' },
-  { id: 'stadium-emerald', label: 'Stadium Emerald (Pitch Turf)', color: '#10b981', secondary: '#065f46' },
-  { id: 'stadium-amber', label: 'Stadium Floodlight (High Voltage)', color: '#f59e0b', secondary: '#b45309' },
-  { id: 'stadium-crimson', label: 'Stadium Crimson (Championship)', color: '#ef4444', secondary: '#991b1b' },
-  { id: 'stadium-indigo', label: 'Stadium Night Vision (Sleek Arena)', color: '#818cf8', secondary: '#3730a3' },
-  { id: 'stadium-cyan', label: 'Stadium Glacier (Digital Broadcast)', color: '#06b6d4', secondary: '#0e7490' },
-  { id: 'stadium-daylight', label: 'Stadium Daylight (Executive Suite)', color: '#0284c7', secondary: '#0369a1' },
+  { id: 'macos-light', label: 'macOS Light (Default)', color: '#0071E3', secondary: '#F5F5F7' },
+  { id: 'macos-dark', label: 'macOS Dark (Space Black)', color: '#0A84FF', secondary: '#161617' },
+  { id: 'stadium-cobalt', label: 'Corporate Cobalt (Dark)', color: '#38bdf8', secondary: '#1e40af' },
+  { id: 'stadium-emerald', label: 'DevOps Emerald (Dark)', color: '#10b981', secondary: '#065f46' },
+  { id: 'stadium-indigo', label: 'Product Indigo (Dark)', color: '#818cf8', secondary: '#3730a3' },
 ];
 
 export default function SettingsBackupView({ 
@@ -78,7 +76,7 @@ export default function SettingsBackupView({
   const [activeTab, setActiveTab] = useState('branding'); // 'branding' | 'splashScreen' | 'teamPermissions' | 'security' | 'moduleThemes' | 'backup'
   
   // Custom Color Combination Mixer state
-  const [mixerBase, setMixerBase] = useState('stadium-cobalt');
+  const [mixerBase, setMixerBase] = useState('macos-light');
   const [mixerAccent, setMixerAccent] = useState('#38bdf8');
 
   // Primary Form State
@@ -90,9 +88,9 @@ export default function SettingsBackupView({
       mediaType: 'video',
       mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-flying-through-a-futuristic-tunnel-with-lights-41551-large.mp4',
       mediaName: 'Futuristic Hyperdrive Tunnel (MP4)',
-      title: companyConfig.name || 'WORK STADIUM ERP',
-      subtitle: companyConfig.subtitle || 'Centralized Operations & Enterprise Infrastructure Architecture',
-      logoUrl: companyConfig.logoUrl || '/stadium_logo.svg',
+      title: companyConfig.name || 'SDM SOFTWARE ERP',
+      subtitle: companyConfig.subtitle || 'Software Development Management & Delivery Tracking',
+      logoUrl: companyConfig.logoUrl || '/sdm_logo.svg',
       duration: 3.5,
       accentColor: '#38bdf8',
       showProgressBar: true,
@@ -100,7 +98,7 @@ export default function SettingsBackupView({
       allowSkip: true,
       soundEnabled: true,
       loadingSteps: [
-        'Initializing Work Stadium Neural Core...',
+        'Initializing SDM Engineering Core...',
         'Validating Multi-Tier RBAC Staff Clearance...',
         'Synchronizing Operational Facility Telemetry...',
         'Connecting Centralized Module Studio Architecture...'
@@ -148,7 +146,7 @@ export default function SettingsBackupView({
     username: '',
     email: '',
     password: '',
-    role: 'Jonin Commander',
+    role: 'Engineering Manager',
     department: 'Operations & Tactics'
   });
   const [showStaffPasswordInput, setShowStaffPasswordInput] = useState(false);
@@ -187,7 +185,7 @@ export default function SettingsBackupView({
 
     // Update document title dynamically
     document.title = `${formData.name} // Crimson Protocol — ${formData.leader}`;
-    document.documentElement.setAttribute('data-theme', formData.theme || 'kamui-dark');
+    document.documentElement.setAttribute('data-theme', formData.theme || 'stadium-cobalt');
 
     setSaveSuccess(true);
     setTimeout(() => setSaveSuccess(false), 2500);
@@ -405,7 +403,7 @@ export default function SettingsBackupView({
       id: `STAFF-${Date.now().toString().slice(-4)}`,
       name: staffForm.name,
       username: staffForm.username.toLowerCase(),
-      email: staffForm.email || `${staffForm.username.toLowerCase()}@kamui-business.com`,
+      email: staffForm.email || `${staffForm.username.toLowerCase()}@sdmsoftware.com`,
       password: staffForm.password,
       role: staffForm.role,
       department: staffForm.department,
@@ -420,7 +418,7 @@ export default function SettingsBackupView({
       username: '',
       email: '',
       password: '',
-      role: 'Jonin Commander',
+      role: 'Engineering Manager',
       department: 'Operations & Tactics'
     });
     playSuccess();
@@ -710,7 +708,7 @@ export default function SettingsBackupView({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
                   <label style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <Palette size={16} color="var(--accent-cyan)" />
-                    <span>Work Stadium Theme Customization & Multiple-Choice Color Combinations</span>
+                    <span>SDM Workspace Theme Customization & Color Combinations</span>
                   </label>
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                     7 Curated Stadium Themes + Interactive Color Combination Builder
@@ -794,13 +792,13 @@ export default function SettingsBackupView({
                         value={mixerBase}
                         onChange={(e) => setMixerBase(e.target.value)}
                       >
-                        <option value="stadium-cobalt">Cobalt Deep Arena</option>
-                        <option value="stadium-emerald">Emerald Turf Arena</option>
-                        <option value="stadium-amber">Floodlight Voltage Arena</option>
-                        <option value="stadium-crimson">Championship Crimson Arena</option>
-                        <option value="stadium-indigo">Night Vision Indigo Arena</option>
-                        <option value="stadium-cyan">Glacier Broadcast Arena</option>
-                        <option value="stadium-daylight">Daylight Executive Arena</option>
+                        <option value="stadium-cobalt">Corporate Cobalt</option>
+                        <option value="stadium-emerald">DevOps Emerald</option>
+                        <option value="stadium-amber">Graphite & Gold</option>
+                        <option value="stadium-crimson">Titanium Crimson</option>
+                        <option value="stadium-indigo">Product Indigo</option>
+                        <option value="stadium-cyan">Cloud Glacier Cyan</option>
+                        <option value="stadium-daylight">Executive Daylight</option>
                       </select>
                     </div>
 
@@ -861,7 +859,7 @@ export default function SettingsBackupView({
               <div className="custom-media-card" style={{ background: 'var(--bg-input)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', display: 'flex', gap: 16, alignItems: 'center' }}>
                 <div style={{ position: 'relative', width: 72, height: 72, flexShrink: 0 }}>
                   <img 
-                    src={formData.logoUrl || '/anime/obito_avatar.jpg'} 
+                    src={formData.logoUrl || '/sdm_logo.svg'} 
                     alt="Logo Preview" 
                     style={{ width: '100%', height: '100%', borderRadius: 'var(--radius-md)', objectFit: 'cover', border: '2px solid var(--accent-crimson)' }}
                   />
@@ -891,7 +889,7 @@ export default function SettingsBackupView({
               <div className="custom-media-card" style={{ background: 'var(--bg-input)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', display: 'flex', gap: 16, alignItems: 'center' }}>
                 <div style={{ position: 'relative', width: 72, height: 72, flexShrink: 0 }}>
                   <img 
-                    src={formData.loginBgUrl || '/anime/kamui_banner.jpg'} 
+                    src={formData.loginBgUrl || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80'} 
                     alt="Wallpaper Preview" 
                     style={{ width: '100%', height: '100%', borderRadius: 'var(--radius-md)', objectFit: 'cover', border: '2px solid var(--accent-purple)' }}
                   />
@@ -958,13 +956,13 @@ export default function SettingsBackupView({
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 24, marginTop: 14 }}>
+            <div className="split-grid-wide-left" style={{ marginTop: 14 }}>
               {/* Left Column: Splash Controls */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* Media Type Selector */}
                 <div className="form-group">
                   <label style={{ fontSize: '12.5px', fontWeight: 700, color: '#ffffff' }}>Loading Media Type</label>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginTop: 6 }}>
+                  <div className="triple-grid-responsive" style={{ gap: 10, marginTop: 6 }}>
                     {[
                       { id: 'video', label: 'Custom Video (MP4)', desc: 'Auto-play cinematic loop' },
                       { id: 'image', label: 'Custom Image / GIF', desc: 'High-res image or GIF' },
@@ -1030,7 +1028,7 @@ export default function SettingsBackupView({
                 </div>
 
                 {/* Splash Title & Subtitle */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div className="form-grid-responsive" style={{ gap: 12 }}>
                   <div className="form-group">
                     <label style={{ fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>Splash Header Title</label>
                     <input 
@@ -1061,7 +1059,7 @@ export default function SettingsBackupView({
                 </div>
 
                 {/* Duration & Accent Color */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div className="form-grid-responsive" style={{ gap: 12 }}>
                   <div className="form-group">
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 700, color: '#ffffff' }}>
                       <span>Loading Duration</span>
@@ -1110,7 +1108,7 @@ export default function SettingsBackupView({
                 </div>
 
                 {/* Toggles */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <div className="form-grid-responsive" style={{ gap: 10 }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '12px', color: 'var(--text-secondary)', cursor: 'pointer' }}>
                     <input 
                       type="checkbox"
@@ -1205,7 +1203,7 @@ export default function SettingsBackupView({
                     />
                   ) : formData.splashConfig?.mediaType === 'image' ? (
                     <img 
-                      src={formData.splashConfig?.mediaUrl || '/anime/kamui_banner.jpg'} 
+                      src={formData.splashConfig?.mediaUrl || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80'} 
                       alt="Splash Preview" 
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />
@@ -1529,7 +1527,7 @@ export default function SettingsBackupView({
 
               <div style={{ marginTop: 14 }}>
                 <label style={{ fontSize: '12px', fontWeight: 700 }}>Gradient Presets</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginTop: 6 }}>
+                <div className="pair-grid-compact" style={{ gap: 8, marginTop: 6 }}>
                   {GRADIENT_PRESETS.map((preset, idx) => (
                     <div
                       key={idx}
@@ -1597,7 +1595,7 @@ export default function SettingsBackupView({
           TAB 6: DATA VAULT & BACKUPS
           ========================================================================= */}
       {!isStaff && activeTab === 'backup' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20 }}>
+        <div className="triple-grid-responsive" style={{ gap: 20 }}>
           <div className="glass-panel">
             <div className="panel-title" style={{ marginBottom: 10, fontSize: '14px' }}>
               <Download size={16} color="var(--accent-purple)" />
@@ -1729,7 +1727,7 @@ export default function SettingsBackupView({
                       type="email" 
                       required
                       className="form-control"
-                      placeholder="minato@kamui-business.com"
+                      placeholder="engineer@sdmsoftware.com"
                       value={staffForm.email}
                       onChange={(e) => setStaffForm({ ...staffForm, email: e.target.value })}
                     />
@@ -1778,8 +1776,10 @@ export default function SettingsBackupView({
                       value={staffForm.role}
                       onChange={(e) => setStaffForm({ ...staffForm, role: e.target.value })}
                     >
-                      <option value="Jonin Commander">Jonin Commander (Senior Staff)</option>
-                      <option value="Chunin Strategist">Chunin Strategist (Logistics & Billing)</option>
+                      <option value="Engineering Manager">Engineering Manager</option>
+                      <option value="Finance & Billing Manager">Finance & Billing Manager</option>
+                      <option value="Lead DevOps & Cloud Architect">Lead DevOps & Cloud Architect</option>
+                      <option value="Product Manager">Product Manager</option>
                       <option value="Academy Observer">Academy Observer (Read-Only Guest)</option>
                     </select>
                   </div>

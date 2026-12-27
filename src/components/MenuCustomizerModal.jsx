@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Plus, 
@@ -296,7 +296,7 @@ export default function MenuCustomizerModal({
                 Create Custom Menu Integration / Feature Tile
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12 }}>
+              <div className="menu-customizer-grid-row">
                 <div className="form-group">
                   <label style={{ fontSize: '11px' }}>Feature / Module Label</label>
                   <input

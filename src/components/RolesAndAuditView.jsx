@@ -45,7 +45,7 @@ export default function RolesAndAuditView({
     badge: 'Custom Clearance',
     color: '#a855f7',
     description: '',
-    cloneFrom: 'Chunin Strategist'
+    cloneFrom: 'Engineering Manager'
   });
 
   // Assign staff role modal state
@@ -53,13 +53,13 @@ export default function RolesAndAuditView({
   const [assignedRoleValue, setAssignedRoleValue] = useState('');
 
   // Active role config
-  const activeRoleConfig = rolePermissions[selectedRole] || rolePermissions['Professor D Obito (Grand Mastermind)'];
+  const activeRoleConfig = rolePermissions[selectedRole] || rolePermissions['SDM Admin (Managing Director & CTO)'];
 
   // Toggle granular permission for a module
   const handleTogglePermission = (roleKey, moduleKey, permKey) => {
     // Prevent locking Super Admin out of all permissions
-    if (roleKey.includes('Mastermind') && permKey === 'view') {
-      alert('Mastermind role requires full visibility and cannot be restricted.');
+    if ((roleKey.includes('SDM Admin') || roleKey.includes('Managing Director') || roleKey.includes('CTO')) && permKey === 'view') {
+      alert('Super Admin role requires full visibility and cannot be restricted.');
       return;
     }
 
@@ -117,7 +117,7 @@ export default function RolesAndAuditView({
     }
 
     playSuccess();
-    const sourceRole = rolePermissions[newRoleForm.cloneFrom] || rolePermissions['Chunin Strategist'];
+    const sourceRole = rolePermissions[newRoleForm.cloneFrom] || rolePermissions['Engineering Manager'];
     const clonedGranular = JSON.parse(JSON.stringify(sourceRole.granularPermissions || {}));
 
     const newRole = {
@@ -146,7 +146,7 @@ export default function RolesAndAuditView({
 
   // Delete Custom Role Preset
   const handleDeleteCustomRole = (roleKey) => {
-    if (roleKey.includes('Mastermind')) return;
+    if (roleKey.includes('SDM Admin') || roleKey.includes('Managing Director')) return;
     if (!confirm(`Are you sure you want to delete custom role preset '${roleKey}'?`)) return;
 
     playChime();
@@ -157,7 +157,7 @@ export default function RolesAndAuditView({
     });
 
     if (selectedRole === roleKey) {
-      setSelectedRole('Professor D Obito (Grand Mastermind)');
+      setSelectedRole('SDM Admin (Managing Director & CTO)');
     }
 
     addAuditLog({
@@ -203,7 +203,7 @@ export default function RolesAndAuditView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `kamui_audit_log_${Date.now()}.json`;
+    link.download = `sdm_audit_log_${Date.now()}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -378,7 +378,7 @@ export default function RolesAndAuditView({
                       delete: activeRoleConfig?.permissions?.[mod.key] ?? false,
                     };
 
-                    const isMastermind = selectedRole.includes('Mastermind');
+                    const isMastermind = selectedRole.includes('SDM Admin') || selectedRole.includes('Managing Director');
 
                     return (
                       <tr key={mod.key} style={{ opacity: perm.view ? 1 : 0.6 }}>
@@ -657,7 +657,7 @@ export default function RolesAndAuditView({
               <thead>
                 <tr>
                   <th>Timestamp</th>
-                  <th>Actor / Shinobi</th>
+                  <th>User / Team Member</th>
                   <th>Action Event</th>
                   <th>Operational Log Details</th>
                 </tr>

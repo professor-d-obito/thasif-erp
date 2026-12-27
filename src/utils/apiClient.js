@@ -1,5 +1,5 @@
 /**
- * Vertex Work Stadium ERP // API & Object Storage Client
+ * SDM Software Solutions ERP // API & Object Storage Client
  * Handles seamless communication with the Node.js SQL Backend and Object Storage Engine.
  * Features automated offline fallbacks so the ERP remains fully functional everywhere.
  */

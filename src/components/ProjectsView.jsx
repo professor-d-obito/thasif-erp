@@ -32,7 +32,7 @@ export default function ProjectsView({
     module: 'Operations',
     priority: 'High',
     stage: 'in_progress',
-    assignee: 'Professor D Obito',
+    assignee: 'SDM Admin',
     dueDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
     progress: 50,
     description: ''
@@ -317,7 +317,7 @@ export default function ProjectsView({
                       value={formData.priority}
                       onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                     >
-                      <option value="S-Rank">⚡ S-Rank (Critical Mastermind)</option>
+                      <option value="Critical">Critical (Release Blocker)</option>
                       <option value="High">High Priority</option>
                       <option value="Medium">Medium Priority</option>
                       <option value="Low">Standard / Low</option>
@@ -383,7 +383,7 @@ export default function ProjectsView({
                   <textarea 
                     rows="3"
                     className="form-control"
-                    placeholder="Provide operational directives for the assigned shinobi..."
+                    placeholder="Provide clear acceptance criteria and tasks for the assigned engineer..."
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   ></textarea>

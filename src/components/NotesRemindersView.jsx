@@ -53,7 +53,7 @@ export default function NotesRemindersView({
     isTeam: false,
     category: 'Strategic Intel',
     colorTag: '#ff2a5f',
-    tags: 'Shinobi, Protocol, Confidential'
+    tags: 'Engineering, Delivery, Spec'
   });
 
   // Reminder Modal state
@@ -102,7 +102,7 @@ export default function NotesRemindersView({
       isTeam: noteScope === 'team',
       category: 'Strategic Intel',
       colorTag: '#ff2a5f',
-      tags: 'Kamui, Priority'
+      tags: 'SDM, Priority'
     });
     setShowNoteModal(true);
     playChime();
@@ -610,7 +610,7 @@ export default function NotesRemindersView({
                     type="text" 
                     required
                     className="form-control"
-                    placeholder="e.g. Mastermind Strategic Directives Q4"
+                    placeholder="e.g. Q1 2027 Sprint Planning & Delivery Goals"
                     value={noteForm.title}
                     onChange={(e) => setNoteForm({ ...noteForm, title: e.target.value })}
                   />
@@ -710,7 +710,7 @@ export default function NotesRemindersView({
                     <input 
                       type="text" 
                       className="form-control"
-                      placeholder="e.g. Shinobi, Kamui, High Priority"
+                      placeholder="e.g. Engineering, QA, Release"
                       value={noteForm.tags}
                       onChange={(e) => setNoteForm({ ...noteForm, tags: e.target.value })}
                     />

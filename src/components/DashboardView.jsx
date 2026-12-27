@@ -150,8 +150,8 @@ export default function DashboardView({
       id: "PRJ-STAD-04",
       name: "Cashless RFID Concessions Architecture",
       category: "Commercial & POS",
-      lead: companyConfig.leader || "Alexander Vance",
-      leadAvatar: companyConfig.logoUrl || "/stadium_logo.svg",
+      lead: companyConfig.leader || "SDM Admin",
+      leadAvatar: companyConfig.logoUrl || "/sdm_logo.svg",
       progress: 45,
       status: "Delayed",
       budget: 140000,
@@ -189,34 +189,25 @@ export default function DashboardView({
 
   return (
     <div className="page-container" id="dashboard-command-center" style={moduleThemeStyle}>
-      {/* Professional Work Stadium Hero Banner */}
-      <div className="hero-banner">
-        <img 
-          src={companyConfig.bannerUrl || 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1600&auto=format&fit=crop&q=80'} 
-          alt="Work Stadium Operations Sanctuary" 
-          className="hero-bg-img"
-        />
-        <div className="hero-gradient-overlay"></div>
+      {/* Minimal macOS Executive Overview Header (No loud hero photo) */}
+      <div className="hero-banner macos-overview-header">
         <div className="hero-content">
           <div className="hero-text">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
               <span className="status-badge s_rank" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                <Zap size={11} /> 
-                {isStaff 
-                  ? `RESTRICTED STAFF CLEARANCE // ${currentStaffAccount?.department?.toUpperCase() || 'OPERATIONS'}` 
-                  : 'EXECUTIVE STADIUM OPERATIONS // CENTRAL HUB'}
+                {isStaff ? `${currentStaffAccount?.department || 'Engineering'} Workspace` : 'Overview'}
               </span>
               <span style={{ color: 'var(--text-muted)', fontSize: '12px', fontFamily: 'var(--font-mono)' }}>
-                VENUE: {companyConfig.name || 'WORK STADIUM ERP'}
+                {companyConfig.name || 'Software Developer Machine'}
               </span>
             </div>
-            <h2>Welcome Back, {isStaff ? currentStaffAccount?.name : companyConfig.leader}</h2>
+            <h2>Welcome back, {isStaff ? currentStaffAccount?.name : companyConfig.leader}</h2>
             <p>
               {isStaff 
-                ? `Work Stadium operations telemetry is scoped strictly to your assigned duties in ${currentStaffAccount?.department || 'Operations'}. Access to non-authorized modules and high-level financial ledgers is restricted.`
-                : 'High-velocity work stadium operations telemetry is synchronized. Real-time task completion tracking, commercial payment liquidity, and cross-departmental facility initiatives are active.'}
+                ? `Showing tasks, sprints, and resources assigned to ${currentStaffAccount?.department || 'your team'}.`
+                : 'Track active sprints, client deliverables, infrastructure assets, and billing across Software Developer Machine.'}
             </p>
-            <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
               {canViewFinance && (
                 <button 
                   id="hero-quick-invoice-btn"
@@ -226,8 +217,8 @@ export default function DashboardView({
                     onOpenQuickAction('new-invoice');
                   }}
                 >
-                  <Plus size={15} />
-                  <span>Issue Commercial Invoice</span>
+                  <Plus size={15} strokeWidth={1.5} />
+                  <span>New Invoice</span>
                 </button>
               )}
               {canViewProjects && (
@@ -239,8 +230,8 @@ export default function DashboardView({
                     setActiveTab('projects');
                   }}
                 >
-                  <CheckSquare size={15} />
-                  <span>{isStaff ? 'My Assigned Initiatives' : 'Strategic Initiatives'} ({totalTasksCount})</span>
+                  <CheckSquare size={15} strokeWidth={1.5} />
+                  <span>{isStaff ? 'My Sprints' : 'Sprints & Projects'} ({totalTasksCount})</span>
                 </button>
               )}
               {(!isStaff || currentStaffAccount?.allowedModules?.includes('googleDrive')) && (
@@ -252,8 +243,8 @@ export default function DashboardView({
                     setActiveTab('googleDrive');
                   }}
                 >
-                  <HardDrive size={15} />
-                  <span>Corporate Drive</span>
+                  <HardDrive size={15} strokeWidth={1.5} />
+                  <span>Drive & Docs</span>
                 </button>
               )}
             </div>
@@ -261,7 +252,7 @@ export default function DashboardView({
 
           <div className="hero-avatar-box">
             <img 
-              src={isStaff ? (currentStaffAccount?.avatar || '/stadium_logo.svg') : (companyConfig.logoUrl || '/stadium_logo.svg')} 
+              src={isStaff ? (currentStaffAccount?.avatar || '/sdm_logo.svg') : (companyConfig.logoUrl || '/sdm_logo.svg')} 
               alt="Leader Avatar" 
               style={{ objectFit: 'contain' }}
             />
@@ -975,7 +966,7 @@ export default function DashboardView({
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <img 
-                      src={prj.leadAvatar || '/anime/obito_avatar.jpg'} 
+                      src={prj.leadAvatar || '/sdm_logo.svg'} 
                       alt={prj.lead} 
                       style={{ width: 22, height: 22, borderRadius: '50%', objectFit: 'cover' }}
                     />

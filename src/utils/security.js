@@ -1,5 +1,5 @@
 /**
- * Kamui Enterprise ERP // Crimson Security & Crypto Module
+ * SDM Software Solutions ERP // Security & Crypto Module
  * Implements Web Crypto API password hashing (SHA-256 with salt),
  * brute-force lockout protection, cryptographic session tokens,
  * input sanitization, file MIME/size validation, and Zod backup schema validation.
@@ -7,7 +7,7 @@
 import { z } from 'zod';
 
 // Constant salt for local application integrity hashing
-const ERP_CRYPTO_SALT = 'KAMUI_ENTERPRISE_SECRET_SALT_2026_#CRIMSON';
+const ERP_CRYPTO_SALT = 'SDM_ENTERPRISE_SECRET_SALT_2026_#SECURE';
 
 /**
  * Hash a password using standard browser Web Crypto API SHA-256

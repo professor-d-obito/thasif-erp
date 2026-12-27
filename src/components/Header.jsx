@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Search, 
-  Volume2, 
-  VolumeX, 
-  Palette, 
-  Plus, 
-  Shield, 
+import {
+  Search,
+  Volume2,
+  VolumeX,
+  Palette,
+  Plus,
+  Shield,
   Sparkles,
   LogOut,
   RotateCcw,
@@ -21,55 +21,57 @@ import {
   Check,
   Database,
   MoreVertical,
-  User
+  User,
+  Sun,
+  Moon,
+  Menu,
+  Dumbbell
 } from 'lucide-react';
 import { playChime, toggleSound, playSuccess } from '../utils/audio';
 import { checkServerHealth } from '../utils/apiClient';
 
-export default function Header({ 
-  searchQuery, 
-  setSearchQuery, 
-  companyConfig, 
-  setCompanyConfig, 
+export default function Header({
+  searchQuery,
+  setSearchQuery,
+  companyConfig,
+  setCompanyConfig,
   onOpenQuickAction,
   onLogout,
   onReplayLoading,
   rolesList = [],
-  setActiveTab = () => {},
+  setActiveTab = () => { },
   notifications = [],
-  onDismissNotification = () => {},
+  onDismissNotification = () => { },
   driveAuth = {},
   isStaff = false,
   currentStaffAccount = null,
   isSidebarOpen = false,
-  onToggleSidebar = () => {}
+  onToggleSidebar = () => { }
 }) {
-const STADIUM_THEMES = [
-  { id: 'stadium-cobalt', name: 'Executive Cobalt & Obsidian', accent: '#2563eb', bg: '#07090e', desc: 'Enterprise Boardroom' },
-  { id: 'stadium-emerald', name: 'Slate Arena & Precision Emerald', accent: '#10b981', bg: '#050e0a', desc: 'High-Performance Turf' },
-  { id: 'stadium-amber', name: 'Graphite Monolith & Apex Gold', accent: '#f59e0b', bg: '#0d0d0f', desc: 'Luxury Institutional' },
-  { id: 'stadium-crimson', name: 'Carbon Titanium & Athletic Crimson', accent: '#e11d48', bg: '#0a0809', desc: 'Athletic Command' },
-  { id: 'stadium-indigo', name: 'Midnight Space & Cyber Indigo', accent: '#6366f1', bg: '#080814', desc: 'High-Tech Operations' },
-  { id: 'stadium-cyan', name: 'Oceanic Deep & Polar Cyan', accent: '#06b6d4', bg: '#050d12', desc: 'Deep Telemetry Grid' },
-  { id: 'stadium-daylight', name: 'Executive Daylight & Navy Platinum', accent: '#2563eb', bg: '#f8fafc', desc: 'Crisp Light Mode' }
-];
+  const STADIUM_THEMES = [
+    { id: 'macos-light', name: 'macOS Light (Default)', accent: '#0071E3', bg: '#F5F5F7', desc: 'Apple HIG Warm/Cool Off-White' },
+    { id: 'macos-dark', name: 'macOS Dark (Space Black)', accent: '#0A84FF', bg: '#161617', desc: 'Deep Charcoal & Hairline Borders' },
+    { id: 'stadium-cobalt', name: 'Corporate Cobalt (Dark)', accent: '#2563eb', bg: '#07090e', desc: 'Classic Dark Blue' },
+    { id: 'stadium-emerald', name: 'DevOps Emerald (Dark)', accent: '#10b981', bg: '#050e0a', desc: 'Clean Dark Slate' },
+    { id: 'stadium-indigo', name: 'Midnight Indigo (Dark)', accent: '#6366f1', bg: '#080814', desc: 'Deep SaaS Suite' },
+  ];
 
-const BASE_OPTIONS = [
-  { id: 'obsidian', label: 'Obsidian', hex: '#07090e' },
-  { id: 'carbon', label: 'Carbon', hex: '#0a0809' },
-  { id: 'slate', label: 'Slate Arena', hex: '#050e0a' },
-  { id: 'indigo', label: 'Midnight Space', hex: '#080814' },
-  { id: 'daylight', label: 'Platinum Light', hex: '#f8fafc' },
-];
+  const BASE_OPTIONS = [
+    { id: 'obsidian', label: 'Obsidian', hex: '#07090e' },
+    { id: 'carbon', label: 'Carbon', hex: '#0a0809' },
+    { id: 'slate', label: 'Slate Arena', hex: '#050e0a' },
+    { id: 'indigo', label: 'Midnight Space', hex: '#080814' },
+    { id: 'daylight', label: 'Platinum Light', hex: '#f8fafc' },
+  ];
 
-const ACCENT_OPTIONS = [
-  { id: '#2563eb', label: 'Cobalt', hex: '#2563eb' },
-  { id: '#10b981', label: 'Emerald', hex: '#10b981' },
-  { id: '#f59e0b', label: 'Apex Gold', hex: '#f59e0b' },
-  { id: '#e11d48', label: 'Crimson', hex: '#e11d48' },
-  { id: '#6366f1', label: 'Indigo', hex: '#6366f1' },
-  { id: '#06b6d4', label: 'Polar Cyan', hex: '#06b6d4' },
-];
+  const ACCENT_OPTIONS = [
+    { id: '#2563eb', label: 'Cobalt', hex: '#2563eb' },
+    { id: '#10b981', label: 'Emerald', hex: '#10b981' },
+    { id: '#f59e0b', label: 'Apex Gold', hex: '#f59e0b' },
+    { id: '#e11d48', label: 'Crimson', hex: '#e11d48' },
+    { id: '#6366f1', label: 'Indigo', hex: '#6366f1' },
+    { id: '#06b6d4', label: 'Polar Cyan', hex: '#06b6d4' },
+  ];
 
   const [showThemeMenu, setShowThemeMenu] = useState(false);
   const [themeTab, setThemeTab] = useState('presets'); // 'presets' | 'mixer'
@@ -185,8 +187,8 @@ const ACCENT_OPTIONS = [
     setSearchQuery('');
   };
 
-  const isGoogleDriveQuery = canStaffAccess('googleDrive') && (!searchQuery || 
-    'google drive'.includes(searchQuery.toLowerCase()) || 
+  const isGoogleDriveQuery = canStaffAccess('googleDrive') && (!searchQuery ||
+    'google drive'.includes(searchQuery.toLowerCase()) ||
     'drive'.includes(searchQuery.toLowerCase()) ||
     'cloud'.includes(searchQuery.toLowerCase()) ||
     'workspace'.includes(searchQuery.toLowerCase()));
@@ -195,91 +197,78 @@ const ACCENT_OPTIONS = [
     'notes'.includes(searchQuery.toLowerCase()) ||
     'reminders'.includes(searchQuery.toLowerCase()));
 
+  const isDarkMode = companyConfig.theme && companyConfig.theme !== 'macos-light' && companyConfig.theme !== 'stadium-daylight' && companyConfig.theme !== 'konoha-light';
+
+  const handleQuickDarkLightToggle = () => {
+    const nextTheme = isDarkMode ? 'macos-light' : 'macos-dark';
+    handleThemeSelect(nextTheme);
+  };
+
+  // Cmd+K / Ctrl+K focus shortcut for global command search
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const input = document.getElementById('global-erp-search-input');
+        if (input) {
+          input.focus();
+          setShowSearchDropdown(true);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
-    <header className="app-header" id="app-top-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-      {/* 1. LEFT TOP: Three-Dot Menu Launcher for Hidden Stadium Navigation */}
+    <header className="app-header" id="app-top-header">
+      {/* 1. LEFT: Menu toggle (mobile/tablet) + Minimal Brand */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flexShrink: 1 }}>
-        <button 
+        <button
           id="stadium-menu-toggle-btn"
-          className="stadium-menu-dot-btn"
+          className="action-icon-btn macos-mobile-menu-btn"
           onClick={onToggleSidebar}
-          title={isSidebarOpen ? "Close Stadium Menu" : "Open Stadium Menu"}
-          aria-label="Toggle Stadium Navigation Menu"
-          style={{
-            borderColor: isSidebarOpen ? 'var(--accent-crimson)' : 'var(--border-subtle)',
-            background: isSidebarOpen ? 'rgba(37, 99, 235, 0.16)' : 'var(--bg-surface)'
-          }}
+          title={isSidebarOpen ? "Close Sidebar" : "Open Sidebar"}
+          aria-label="Toggle Navigation Menu"
         >
-          <div className="stadium-menu-dots-cluster">
-            <span className="stadium-menu-dot" />
-            <span className="stadium-menu-dot" />
-            <span className="stadium-menu-dot" />
-          </div>
+          <Menu size={17} strokeWidth={1.5} />
         </button>
 
-        <div 
-          style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', minWidth: 0, overflow: 'hidden' }}
+        <div
+          className="macos-topbar-brand"
+          style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer', minWidth: 0, overflow: 'hidden' }}
           onClick={() => setActiveTab('dashboard')}
-          title="Return to Stadium Operations"
+          title="Software Developer Machine — Overview"
         >
-          <img 
-            src={companyConfig.logoUrl || '/stadium_logo.svg'} 
-            alt="Work Stadium Logo" 
-            style={{ width: 28, height: 28, borderRadius: '6px', objectFit: 'contain', flexShrink: 0 }}
+          <img
+            src={companyConfig.logoUrl || '/sdm_logo.svg'}
+            alt="SDM Logo"
+            style={{ width: 26, height: 26, borderRadius: '6px', objectFit: 'contain', flexShrink: 0 }}
           />
-          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
-            <span style={{ 
-              fontFamily: 'var(--font-display)', 
-              fontWeight: 800, 
-              fontSize: '13.5px', 
-              color: 'var(--text-primary)', 
-              lineHeight: 1.15,
-              letterSpacing: '0.2px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              minWidth: 0
-            }}>
-              <span className="brand-title-text" style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {companyConfig.name || 'VERTEX WORK STADIUM ERP'}
-              </span>
-              <span className="stadium-ops-badge" style={{ 
-                fontSize: '9px', 
-                background: 'rgba(37, 99, 235, 0.16)', 
-                color: 'var(--accent-crimson)', 
-                border: '1px solid rgba(37, 99, 235, 0.35)', 
-                padding: '1px 6px', 
-                borderRadius: '4px', 
-                fontWeight: 700,
-                fontFamily: 'var(--font-mono)',
-                flexShrink: 0
-              }}>
-                STADIUM OPS
-              </span>
-            </span>
-            <span style={{ 
-              fontSize: '9px', 
-              color: 'var(--text-muted)', 
-              fontFamily: 'var(--font-body)', 
-              fontWeight: 500,
-              letterSpacing: '0.2px',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis'
-            }}>
-              {isStaff ? `Staff Workspace // ${currentStaffAccount?.name || 'Operative'}` : 'Executive Stadium Command'}
-            </span>
-          </div>
+          <span className="brand-title-text" style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 600,
+            fontSize: '13.5px',
+            color: 'var(--text-primary)',
+            letterSpacing: '-0.015em',
+            maxWidth: 200,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap'
+          }}>
+            <span className="macos-brand-full">{companyConfig.name || 'Software Developer Machine'}</span>
+            <span className="macos-brand-short">SDM</span>
+          </span>
         </div>
       </div>
 
-      {/* 2. Global Search Bar with RBAC Filtering */}
-      <div className="header-search" ref={searchContainerRef} style={{ position: 'relative', flex: 1, maxWidth: 440 }}>
-        <Search size={16} color="var(--text-muted)" />
-        <input 
+      {/* 2. Global Command Search Bar (Cmd + K) */}
+      <div className="header-search" ref={searchContainerRef} style={{ position: 'relative', flex: 1, maxWidth: 380 }}>
+        <Search size={15} strokeWidth={1.5} color="var(--text-muted)" />
+        <input
           id="global-erp-search-input"
-          type="text" 
-          placeholder="Search stadium operations, inventory, initiatives..." 
+          type="text"
+          placeholder="Search sprints, clients, invoices..."
           value={searchQuery}
           onFocus={() => setShowSearchDropdown(true)}
           onChange={(e) => {
@@ -287,25 +276,28 @@ const ACCENT_OPTIONS = [
             setShowSearchDropdown(true);
           }}
         />
-        {searchQuery && (
-          <button 
+        {searchQuery ? (
+          <button
             onClick={() => setSearchQuery('')}
             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 11 }}
           >
             Clear
           </button>
+        ) : (
+          <kbd className="sdm-cmd-kbd">⌘K</kbd>
         )}
 
         {/* Global Navigation & Search Dropdown */}
         {showSearchDropdown && (
-          <div 
+          <div
             id="global-search-dropdown-menu"
+            className="header-popover-menu"
             style={{
               position: 'absolute',
               top: '115%',
               left: 0,
               width: '100%',
-              minWidth: '320px',
+              minWidth: 'min(320px, calc(100vw - 24px))',
               background: 'var(--bg-surface)',
               border: '1px solid var(--border-accent)',
               borderRadius: 'var(--radius-md)',
@@ -344,8 +336,8 @@ const ACCENT_OPTIONS = [
                       Google Drive
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                      {driveAuth.isAuthenticated 
-                        ? `Connected (${driveAuth.email})` 
+                      {driveAuth.isAuthenticated
+                        ? `Connected (${driveAuth.email})`
                         : 'Enterprise Cloud Repository • OAuth 2.0'}
                     </div>
                   </div>
@@ -413,9 +405,16 @@ const ACCENT_OPTIONS = [
                   style={{ fontSize: '11px', padding: '4px 8px', flex: 1 }}
                   onClick={() => handleSelectNavFromSearch('invoicing')}
                 >
-                  Commercial Billing
+                  Invoices
                 </button>
               )}
+              <button
+                className="btn-secondary"
+                style={{ fontSize: '11px', padding: '4px 8px', flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
+                onClick={() => handleSelectNavFromSearch('exercise')}
+              >
+                <Dumbbell size={11} /> Exercise
+              </button>
             </div>
           </div>
         )}
@@ -423,14 +422,14 @@ const ACCENT_OPTIONS = [
 
       {/* Dimensional Status indicator */}
       <div className="header-status-pill-container" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div 
+        <div
           className="header-status-pill-container"
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: 7, 
-            padding: '5px 12px', 
-            borderRadius: 'var(--radius-full)', 
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 7,
+            padding: '5px 12px',
+            borderRadius: 'var(--radius-full)',
             background: sqlServerStatus.online ? 'rgba(16, 185, 129, 0.1)' : 'rgba(37, 99, 235, 0.08)',
             border: `1px solid ${sqlServerStatus.online ? 'rgba(16, 185, 129, 0.35)' : 'rgba(37, 99, 235, 0.25)'}`,
             fontSize: '11px',
@@ -438,12 +437,12 @@ const ACCENT_OPTIONS = [
           }}
           title={sqlServerStatus.online ? `Connected to ${sqlServerStatus.engine} on port 5000` : 'Local client-side persistence active'}
         >
-          <span style={{ 
-            width: 7, 
-            height: 7, 
-            borderRadius: '50%', 
-            background: sqlServerStatus.online ? '#10b981' : 'var(--accent-crimson)', 
-            boxShadow: `0 0 8px ${sqlServerStatus.online ? '#10b981' : 'var(--accent-crimson)'}` 
+          <span style={{
+            width: 7,
+            height: 7,
+            borderRadius: '50%',
+            background: sqlServerStatus.online ? '#10b981' : 'var(--accent-crimson)',
+            boxShadow: `0 0 8px ${sqlServerStatus.online ? '#10b981' : 'var(--accent-crimson)'}`
           }}></span>
           <Database size={12} color={sqlServerStatus.online ? '#34d399' : 'var(--accent-crimson)'} />
           <span style={{ color: 'var(--text-secondary)' }}>SQL DB:</span>
@@ -457,7 +456,7 @@ const ACCENT_OPTIONS = [
       <div className="header-actions">
         {/* Quick Create Action Button */}
         <div style={{ position: 'relative' }}>
-          <button 
+          <button
             id="quick-create-dropdown-btn"
             className="btn-primary"
             onClick={() => {
@@ -470,7 +469,7 @@ const ACCENT_OPTIONS = [
           </button>
 
           {showQuickMenu && (
-            <div 
+            <div
               style={{
                 position: 'absolute',
                 top: '110%',
@@ -487,7 +486,7 @@ const ACCENT_OPTIONS = [
                 gap: 4
               }}
             >
-              <button 
+              <button
                 id="quick-add-note-btn"
                 className="nav-item-btn"
                 onClick={() => {
@@ -498,7 +497,7 @@ const ACCENT_OPTIONS = [
                 <BellRing size={14} color="var(--accent-purple)" />
                 + New Intel Note / Reminder
               </button>
-              <button 
+              <button
                 id="quick-add-item-btn"
                 className="nav-item-btn"
                 onClick={() => {
@@ -508,7 +507,7 @@ const ACCENT_OPTIONS = [
               >
                 + New Inventory Item
               </button>
-              <button 
+              <button
                 id="quick-add-invoice-btn"
                 className="nav-item-btn"
                 onClick={() => {
@@ -518,7 +517,7 @@ const ACCENT_OPTIONS = [
               >
                 + Generate Invoice
               </button>
-              <button 
+              <button
                 id="quick-add-task-btn"
                 className="nav-item-btn"
                 onClick={() => {
@@ -528,7 +527,7 @@ const ACCENT_OPTIONS = [
               >
                 + New Tactical Mission
               </button>
-              <button 
+              <button
                 id="quick-add-module-btn"
                 className="nav-item-btn"
                 onClick={() => {
@@ -558,7 +557,7 @@ const ACCENT_OPTIONS = [
           >
             <BellRing size={17} />
             {notifications.length > 0 && (
-              <span 
+              <span
                 style={{
                   position: 'absolute',
                   top: -4,
@@ -584,11 +583,12 @@ const ACCENT_OPTIONS = [
           {showNotificationsMenu && (
             <div
               id="notifications-dropdown-menu"
+              className="header-popover-menu"
               style={{
                 position: 'absolute',
                 top: '110%',
                 right: 0,
-                width: 320,
+                width: 'min(320px, calc(100vw - 24px))',
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-accent)',
                 borderRadius: 'var(--radius-md)',
@@ -611,7 +611,7 @@ const ACCENT_OPTIONS = [
                 </div>
               ) : (
                 notifications.map((notif, index) => (
-                  <div 
+                  <div
                     key={notif.id || index}
                     style={{
                       background: 'rgba(255, 42, 95, 0.08)',
@@ -655,10 +655,21 @@ const ACCENT_OPTIONS = [
           )}
         </div>
 
+        {/* 1-Click macOS Light / Dark Mode Toggle */}
+        <button
+          id="header-appearance-toggle-btn"
+          className="action-icon-btn"
+          onClick={handleQuickDarkLightToggle}
+          title={isDarkMode ? "Switch to macOS Light Mode" : "Switch to macOS Dark Mode"}
+          aria-label="Toggle Light or Dark Mode"
+        >
+          {isDarkMode ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
+        </button>
+
         {/* Audio Toggle */}
-        <button 
+        <button
           id="sound-sfx-toggle-btn"
-          className="action-icon-btn" 
+          className="action-icon-btn"
           onClick={handleSoundToggle}
           title={companyConfig.soundEnabled ? "Mute Sound Synthesizer" : "Enable Sound Effects"}
         >
@@ -667,12 +678,12 @@ const ACCENT_OPTIONS = [
 
         {/* Work Stadium Theme Engine (Multiple-Choice & Combinations) */}
         <div style={{ position: 'relative' }}>
-          <button 
+          <button
             id="theme-selector-btn"
-            className="action-icon-btn" 
+            className="action-icon-btn"
             onClick={() => setShowThemeMenu(!showThemeMenu)}
-            title="Work Stadium Theme Customization"
-            style={{ 
+            title="SDM Workspace Theme Customization"
+            style={{
               borderColor: showThemeMenu ? 'var(--accent-crimson)' : 'var(--border-subtle)',
               color: showThemeMenu ? 'var(--accent-crimson)' : 'var(--text-secondary)'
             }}
@@ -681,13 +692,14 @@ const ACCENT_OPTIONS = [
           </button>
 
           {showThemeMenu && (
-            <div 
+            <div
               id="work-stadium-theme-menu-popover"
+              className="header-popover-menu"
               style={{
                 position: 'absolute',
                 top: '115%',
                 right: 0,
-                width: 320,
+                width: 'min(320px, calc(100vw - 24px))',
                 background: 'var(--bg-surface)',
                 border: '1px solid var(--border-accent)',
                 borderRadius: 'var(--radius-md)',
@@ -761,14 +773,14 @@ const ACCENT_OPTIONS = [
                         onClick={() => handleThemeSelect(theme.id)}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <span style={{ 
-                            width: 14, 
-                            height: 14, 
-                            borderRadius: '50%', 
-                            background: theme.accent, 
-                            border: `2px solid ${theme.bg}`, 
+                          <span style={{
+                            width: 14,
+                            height: 14,
+                            borderRadius: '50%',
+                            background: theme.accent,
+                            border: `2px solid ${theme.bg}`,
                             boxShadow: `0 0 8px ${theme.accent}66`,
-                            flexShrink: 0 
+                            flexShrink: 0
                           }} />
                           <div style={{ textAlign: 'left' }}>
                             <div style={{ fontSize: '12px', fontWeight: isActive ? 700 : 500, color: isActive ? '#ffffff' : 'var(--text-primary)' }}>
@@ -877,7 +889,7 @@ const ACCENT_OPTIONS = [
 
         {/* Role Selector Badge */}
         <div style={{ position: 'relative' }}>
-          <button 
+          <button
             id="active-role-selector-btn"
             onClick={() => setShowRoleMenu(!showRoleMenu)}
             style={{
@@ -899,7 +911,7 @@ const ACCENT_OPTIONS = [
           </button>
 
           {showRoleMenu && (
-            <div 
+            <div
               style={{
                 position: 'absolute',
                 top: '110%',
@@ -920,7 +932,7 @@ const ACCENT_OPTIONS = [
                 Simulate Role Clearance:
               </div>
               {rolesList.map(role => (
-                <button 
+                <button
                   key={role}
                   className={`nav-item-btn ${companyConfig.currentRole === role ? 'active' : ''}`}
                   onClick={() => handleRoleSelect(role)}
@@ -934,7 +946,7 @@ const ACCENT_OPTIONS = [
         </div>
 
         {/* Replay Intro Splash */}
-        <button 
+        <button
           id="header-replay-loading-btn"
           className="action-icon-btn"
           onClick={onReplayLoading}
@@ -945,7 +957,7 @@ const ACCENT_OPTIONS = [
         </button>
 
         {/* Lock / Logout Button */}
-        <button 
+        <button
           id="header-logout-btn"
           className="action-icon-btn header-hide-mobile"
           onClick={onLogout}

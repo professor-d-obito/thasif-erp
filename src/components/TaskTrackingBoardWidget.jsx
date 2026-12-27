@@ -45,7 +45,7 @@ export default function TaskTrackingBoardWidget({
     module: 'Infrastructure',
     priority: 'High',
     stage: 'todo',
-    assignee: companyConfig.leader || 'Professor D Obito',
+    assignee: companyConfig.leader || 'SDM Admin',
     dueDate: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),
     description: ''
   });
@@ -61,7 +61,7 @@ export default function TaskTrackingBoardWidget({
 
   // Extract unique modules and staff for filter dropdowns
   const uniqueModules = Array.from(new Set(tasks.map(t => t.module || 'General')));
-  const staffList = operatives.length > 0 ? operatives.map(o => o.name) : ['Professor D Obito', 'Kakashi Hatake', 'Itachi Uchiha', 'Shikamaru Nara'];
+  const staffList = operatives.length > 0 ? operatives.map(o => o.name) : ['SDM Admin', 'David Miller', 'Sarah Chen', 'Marcus Vance', 'Priya Nair'];
 
   // Apply filters
   const filteredTasks = tasks.filter(t => {
@@ -138,7 +138,7 @@ export default function TaskTrackingBoardWidget({
       module: 'Infrastructure',
       priority: 'High',
       stage: 'todo',
-      assignee: companyConfig.leader || 'Professor D Obito',
+      assignee: companyConfig.leader || 'SDM Admin',
       dueDate: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),
       description: ''
     });

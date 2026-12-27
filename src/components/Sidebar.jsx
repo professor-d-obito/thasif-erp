@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  LayoutDashboard, 
-  Package, 
-  Receipt, 
-  Wallet, 
-  Users, 
-  CheckSquare, 
-  Layers, 
-  ShieldCheck, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Package,
+  Receipt,
+  Wallet,
+  Users,
+  CheckSquare,
+  Layers,
+  ShieldCheck,
+  Settings,
   Sparkles,
   Plus,
   Box,
@@ -21,7 +21,8 @@ import {
   Crown,
   X,
   Pin,
-  PinOff
+  PinOff,
+  Dumbbell
 } from 'lucide-react';
 import { playChime } from '../utils/audio';
 import { checkModulePermission } from '../utils/routeGuards';
@@ -52,29 +53,31 @@ const ICON_MAP = {
   settings: Settings,
   FileText: FileText,
   Box: Box,
-  Compass: Compass
+  Compass: Compass,
+  Dumbbell: Dumbbell,
+  exercise: Dumbbell
 };
 
-export default function Sidebar({ 
-  activeTab, 
-  setActiveTab, 
-  companyConfig = {}, 
-  setCompanyConfig = () => {},
-  customModules = [], 
+export default function Sidebar({
+  activeTab,
+  setActiveTab,
+  companyConfig = {},
+  setCompanyConfig = () => { },
+  customModules = [],
   inventoryCount = 0,
   pendingInvoicesCount = 0,
   activeTasksCount = 0,
   remindersCount = 0,
-  onOpenNewModuleModal = () => {},
-  onLogout = () => {},
+  onOpenNewModuleModal = () => { },
+  onLogout = () => { },
   isStaff = false,
   currentStaffAccount = null,
   rolePermissions = {},
-  addAuditLog = () => {},
+  addAuditLog = () => { },
   isSidebarOpen = false,
   isSidebarPinned = false,
-  onTogglePin = () => {},
-  onCloseSidebar = () => {}
+  onTogglePin = () => { },
+  onCloseSidebar = () => { }
 }) {
   const [isMenuCustomizerOpen, setIsMenuCustomizerOpen] = useState(false);
 
@@ -83,6 +86,11 @@ export default function Sidebar({
     // If feature is flagged Super Admin Only in menuConfiguration
     if (isSuperAdminOnly && isStaff) {
       return false;
+    }
+
+    // Exercise workspace is open to every logged-in team member & admin
+    if (moduleKey === 'exercise') {
+      return true;
     }
 
     // Check against Super Admin Team Mode permissions configuration
@@ -111,25 +119,39 @@ export default function Sidebar({
     }
   };
 
-  // Get active menu items sorted by order
-  const menuConfig = companyConfig.menuConfiguration && companyConfig.menuConfiguration.length > 0 
-    ? [...companyConfig.menuConfiguration].sort((a, b) => (a.order || 0) - (b.order || 0))
+  // Get active menu items sorted by order, ensuring Exercise workspace is always present
+  const baseMenu = companyConfig.menuConfiguration && companyConfig.menuConfiguration.length > 0
+    ? [...companyConfig.menuConfiguration]
     : [
-        { key: "dashboard", label: "Executive Dashboard", icon: "LayoutDashboard", category: "Core", enabled: true, isSuperAdminOnly: false, order: 1 },
-        { key: "projects", label: "Strategic Initiatives", icon: "CheckSquare", category: "Core", enabled: true, isSuperAdminOnly: false, order: 2 },
-        { key: "invoicing", label: "Commercial Billing", icon: "Receipt", category: "Core", enabled: true, isSuperAdminOnly: false, order: 3 },
-        { key: "finance", label: "Treasury & Ledger", icon: "Wallet", category: "Core", enabled: true, isSuperAdminOnly: true, order: 4 },
-        { key: "inventory", label: "Stadium Infrastructure", icon: "Package", category: "Core", enabled: true, isSuperAdminOnly: false, order: 5 },
-        { key: "operatives", label: "Personnel Directory", icon: "Users", category: "Core", enabled: true, isSuperAdminOnly: false, order: 6 },
-        { key: "notesReminders", label: "Operational Notes", icon: "BellRing", category: "Productivity", enabled: true, isSuperAdminOnly: false, order: 7 },
-        { key: "googleDrive", label: "Corporate Drive", icon: "HardDrive", category: "Cloud Tools", enabled: true, isSuperAdminOnly: false, order: 8 },
-        { key: "moduleBuilder", label: "Module Studio", icon: "Layers", category: "Extensibility", enabled: true, isSuperAdminOnly: true, order: 9 },
-        { key: "roles", label: "Governance & RBAC", icon: "ShieldCheck", category: "Governance", enabled: true, isSuperAdminOnly: true, order: 10 },
-        { key: "settings", label: "System Configuration", icon: "Settings", category: "Governance", enabled: true, isSuperAdminOnly: true, order: 11 },
-      ];
+      { key: "dashboard", label: "Overview", icon: "LayoutDashboard", category: "Workspace", enabled: true, isSuperAdminOnly: false, order: 1 },
+      { key: "notesReminders", label: "Specs & Reminders", icon: "BellRing", category: "Workspace", enabled: true, isSuperAdminOnly: false, order: 2 },
+      { key: "googleDrive", label: "Drive & Docs", icon: "HardDrive", category: "Workspace", enabled: true, isSuperAdminOnly: false, order: 3 },
+      { key: "exercise", label: "Exercise", icon: "Dumbbell", category: "Workspace", enabled: true, isSuperAdminOnly: false, order: 4 },
+      { key: "projects", label: "Sprints & Projects", icon: "CheckSquare", category: "Engineering", enabled: true, isSuperAdminOnly: false, order: 5 },
+      { key: "inventory", label: "Assets & Licenses", icon: "Package", category: "Engineering", enabled: true, isSuperAdminOnly: false, order: 6 },
+      { key: "moduleBuilder", label: "Trackers Studio", icon: "Layers", category: "Engineering", enabled: true, isSuperAdminOnly: true, order: 7 },
+      { key: "invoicing", label: "Invoices", icon: "Receipt", category: "Clients & Billing", enabled: true, isSuperAdminOnly: false, order: 8 },
+      { key: "finance", label: "Billing & Ledger", icon: "Wallet", category: "Clients & Billing", enabled: true, isSuperAdminOnly: true, order: 9 },
+      { key: "operatives", label: "Team", icon: "Users", category: "Admin", enabled: true, isSuperAdminOnly: false, order: 10 },
+      { key: "roles", label: "Access & Audit", icon: "ShieldCheck", category: "Admin", enabled: true, isSuperAdminOnly: true, order: 11 },
+      { key: "settings", label: "Settings", icon: "Settings", category: "Admin", enabled: true, isSuperAdminOnly: true, order: 12 },
+    ];
+  if (!baseMenu.some(m => m.key === 'exercise')) {
+    baseMenu.push({ key: "exercise", label: "Exercise", icon: "Dumbbell", category: "Workspace", enabled: true, isSuperAdminOnly: false, order: 4 });
+  }
+  const menuConfig = baseMenu.sort((a, b) => (a.order || 0) - (b.order || 0));
 
-  // Group menu items by category
-  const categories = ['Core', 'Productivity', 'Cloud Tools', 'Extensibility', 'Governance', 'Custom Features'];
+  // Group menu items by Apple HIG Finder categories
+  const categoryOrder = ['Workspace', 'Engineering', 'Clients & Billing', 'Admin', 'Core', 'Commercial', 'Operations', 'Productivity', 'Cloud Tools', 'Architecture', 'Extensibility', 'Governance', 'Custom Features'];
+  const normalizeCat = (cat) => {
+    if (!cat || cat === 'Core') return 'Workspace';
+    if (cat === 'Productivity' || cat === 'Cloud Tools') return 'Workspace';
+    if (cat === 'Operations' || cat === 'Architecture' || cat === 'Extensibility') return 'Engineering';
+    if (cat === 'Commercial') return 'Clients & Billing';
+    if (cat === 'Governance') return 'Admin';
+    return cat;
+  };
+  const categories = ['Workspace', 'Engineering', 'Clients & Billing', 'Admin', 'Custom Features'];
 
   const getBadgeForModule = (key) => {
     if (key === 'inventory' && inventoryCount > 0) return inventoryCount;
@@ -140,45 +162,44 @@ export default function Sidebar({
   };
 
   return (
-    <aside 
-      className={`app-sidebar stadium-sidebar-drawer ${isSidebarOpen || isSidebarPinned ? 'stadium-sidebar-open' : ''} ${isSidebarPinned ? 'stadium-sidebar-pinned' : ''}`} 
+    <aside
+      className={`app-sidebar stadium-sidebar-drawer ${isSidebarOpen || isSidebarPinned ? 'stadium-sidebar-open' : ''} ${isSidebarPinned ? 'stadium-sidebar-pinned' : ''}`}
       id="sidebar-navigation"
       aria-label="Navigation Menu"
     >
       {/* Brand Header */}
       <div className="sidebar-header" style={{ position: 'relative' }}>
-        <img 
-          src={companyConfig.logoUrl || '/stadium_logo.svg'} 
-          alt="Work Stadium Logo" 
+        <img
+          src={companyConfig.logoUrl || '/sdm_logo.svg'}
+          alt="SDM Logo"
           className="sidebar-brand-avatar"
           id="sidebar-brand-img"
           style={{ width: 38, height: 38, borderRadius: '8px', objectFit: 'contain' }}
         />
         <div className="sidebar-brand-info" style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13.5px', letterSpacing: '0.04em' }}>
+          <h1 style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', fontWeight: 600, letterSpacing: '-0.015em', color: 'var(--text-primary)' }}>
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {companyConfig.name || 'WORK STADIUM ERP'}
+              {companyConfig.name || 'Software Developer Machine'}
             </span>
-            <span className="brand-pulse-dot" title="Core Online"></span>
           </h1>
-          <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-            {companyConfig.leader || 'Alexander Vance'}
+          <p style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>
+            {companyConfig.leader || 'SDM Admin'}
           </p>
         </div>
 
         {/* Header Controls: Pin and Close Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
           {/* Optional Pin / Dock button (Desktop convenience) */}
-          <button 
+          <button
             id="sidebar-pin-btn"
             className="sidebar-control-btn"
             onClick={onTogglePin}
             title={isSidebarPinned ? "Unpin Menu (Switch to Drawer Mode)" : "Pin Menu (Persistent Docked Layout)"}
             aria-label={isSidebarPinned ? "Unpin Menu" : "Pin Menu"}
-            style={{ 
-              width: 32, 
-              height: 32, 
-              borderRadius: '6px', 
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: '6px',
               color: isSidebarPinned ? 'var(--accent-crimson)' : 'var(--text-secondary)',
               background: isSidebarPinned ? 'rgba(255, 42, 95, 0.15)' : 'rgba(255, 255, 255, 0.05)',
               border: isSidebarPinned ? '1px solid var(--accent-crimson)' : '1px solid var(--border-subtle)',
@@ -193,16 +214,16 @@ export default function Sidebar({
           </button>
 
           {/* Close Button for Operator Drawer Control */}
-          <button 
+          <button
             id="sidebar-close-btn"
             className="sidebar-close-btn"
             onClick={onCloseSidebar}
             title="Close Navigation Menu (Esc)"
             aria-label="Close Navigation Menu"
-            style={{ 
-              width: 32, 
-              height: 32, 
-              borderRadius: '6px', 
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: '6px',
               color: 'var(--text-secondary)',
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid var(--border-subtle)',
@@ -224,28 +245,28 @@ export default function Sidebar({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: isStaff ? 'rgba(139, 92, 246, 0.12)' : 'rgba(255, 42, 95, 0.12)',
-          border: `1px solid ${isStaff ? 'rgba(139, 92, 246, 0.35)' : 'rgba(255, 42, 95, 0.35)'}`,
+          background: isStaff ? 'var(--status-info-bg)' : 'var(--accent-tint)',
+          border: '1px solid var(--border-subtle)',
           padding: '6px 10px',
           borderRadius: '8px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             {isStaff ? (
-              <Users size={12} color="var(--accent-purple)" />
+              <Users size={12} color="var(--accent-crimson)" />
             ) : (
               <Crown size={12} color="var(--accent-crimson)" />
             )}
             <span style={{
-              fontSize: '11px',
-              fontWeight: 800,
-              color: isStaff ? 'var(--accent-purple)' : 'var(--accent-crimson)',
-              fontFamily: 'var(--font-mono)'
+              fontSize: '10.5px',
+              fontWeight: 600,
+              color: 'var(--accent-crimson)',
+              letterSpacing: '0.02em'
             }}>
-              {isStaff ? 'TEAM MEMBER MODE' : 'SUPER ADMIN'}
+              {isStaff ? 'Team Workspace' : 'Super Admin'}
             </span>
           </div>
 
-          <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
             {isStaff ? (currentStaffAccount?.role || 'Staff') : 'Full Access'}
           </span>
         </div>
@@ -255,16 +276,16 @@ export default function Sidebar({
       <nav className="sidebar-nav" style={{ flex: 1, overflowY: 'auto' }}>
         {categories.map(cat => {
           const itemsInCat = menuConfig.filter(m => {
-            const matchesCat = m.category === cat || (cat === 'Core' && !m.category);
+            const matchesCat = normalizeCat(m.category) === cat;
             return matchesCat && m.enabled !== false && canAccess(m.key, m.isSuperAdminOnly);
           });
 
           if (itemsInCat.length === 0) return null;
 
           return (
-            <div key={cat} style={{ marginBottom: 14 }}>
+            <div key={cat} style={{ marginBottom: 12 }}>
               <div className="sidebar-section-title">
-                {cat === 'Core' ? 'Core Operations' : cat}
+                {cat}
               </div>
 
               {itemsInCat.map(item => {
@@ -273,7 +294,7 @@ export default function Sidebar({
                 const isActive = activeTab === item.key;
 
                 return (
-                  <button 
+                  <button
                     key={item.key}
                     id={`nav-${item.key}-btn`}
                     className={`nav-item-btn ${isActive ? 'active' : ''}`}
@@ -356,9 +377,9 @@ export default function Sidebar({
 
       {/* Sidebar Footer */}
       <div className="sidebar-footer">
-        <button 
+        <button
           id="sidebar-logout-btn"
-          className="btn-secondary" 
+          className="btn-secondary"
           style={{ width: '100%', justifyContent: 'center', gap: 8, fontSize: '12px' }}
           onClick={() => {
             playChime();
@@ -371,7 +392,7 @@ export default function Sidebar({
       </div>
 
       {/* Menu Customizer Modal for Super Admin */}
-      <MenuCustomizerModal 
+      <MenuCustomizerModal
         isOpen={isMenuCustomizerOpen}
         onClose={() => setIsMenuCustomizerOpen(false)}
         companyConfig={companyConfig}

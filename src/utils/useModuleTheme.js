@@ -1,67 +1,68 @@
 import { useMemo } from 'react';
 
-// Curated high-aesthetic gradient presets
+// Subtle macOS-inspired neutral surface presets (no harsh gradients)
 export const GRADIENT_PRESETS = [
-  { id: 'crimson-void', name: 'Crimson Void', value: 'linear-gradient(135deg, rgba(255, 42, 95, 0.12) 0%, rgba(13, 14, 21, 0.95) 100%)' },
-  { id: 'amethyst-cyber', name: 'Amethyst Cyber', value: 'linear-gradient(135deg, rgba(168, 85, 247, 0.14) 0%, rgba(12, 13, 24, 0.95) 100%)' },
-  { id: 'deep-ocean', name: 'Deep Cyber Ocean', value: 'linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(10, 14, 26, 0.96) 100%)' },
-  { id: 'emerald-matrix', name: 'Emerald Matrix', value: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(8, 15, 18, 0.95) 100%)' },
-  { id: 'solar-flare', name: 'Solar Flare', value: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(18, 13, 24, 0.96) 100%)' },
-  { id: 'midnight-carbon', name: 'Midnight Carbon', value: 'linear-gradient(180deg, rgba(20, 20, 28, 0.9) 0%, rgba(10, 10, 15, 0.98) 100%)' }
+  { id: 'macos-clean', name: 'macOS Canvas (Clean)', value: 'none' },
+  { id: 'apple-tint-blue', name: 'System Blue Whisper', value: 'linear-gradient(180deg, rgba(0, 113, 227, 0.03) 0%, transparent 45%)' },
+  { id: 'apple-tint-slate', name: 'Cool Graphite Whisper', value: 'linear-gradient(180deg, rgba(110, 110, 115, 0.04) 0%, transparent 45%)' },
+  { id: 'apple-tint-green', name: 'Success Sage Whisper', value: 'linear-gradient(180deg, rgba(27, 94, 32, 0.03) 0%, transparent 45%)' },
+  { id: 'apple-tint-amber', name: 'Warm Sand Whisper', value: 'linear-gradient(180deg, rgba(230, 81, 0, 0.025) 0%, transparent 45%)' },
+  { id: 'apple-tint-indigo', name: 'Indigo Mist Whisper', value: 'linear-gradient(180deg, rgba(88, 86, 214, 0.03) 0%, transparent 45%)' }
 ];
 
-// Default initial backgrounds per module
+// Clean macOS canvas backgrounds (respect Light & Dark mode seamlessly)
 export const DEFAULT_MODULE_BACKGROUNDS = {
-  dashboard: { type: 'gradient', value: 'linear-gradient(135deg, rgba(255, 42, 95, 0.08) 0%, rgba(13, 14, 21, 0.92) 100%)', overlayOpacity: 0.8 },
-  inventory: { type: 'gradient', value: 'linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(12, 13, 24, 0.92) 100%)', overlayOpacity: 0.8 },
-  invoicing: { type: 'gradient', value: 'linear-gradient(135deg, rgba(245, 158, 11, 0.07) 0%, rgba(13, 14, 21, 0.92) 100%)', overlayOpacity: 0.8 },
-  finance: { type: 'gradient', value: 'linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(10, 14, 22, 0.94) 100%)', overlayOpacity: 0.8 },
-  operatives: { type: 'gradient', value: 'linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(10, 14, 26, 0.92) 100%)', overlayOpacity: 0.8 },
-  projects: { type: 'gradient', value: 'linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(13, 14, 21, 0.92) 100%)', overlayOpacity: 0.8 },
-  notesReminders: { type: 'gradient', value: 'linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(15, 15, 28, 0.93) 100%)', overlayOpacity: 0.8 },
-  googleDrive: { type: 'gradient', value: 'linear-gradient(135deg, rgba(37, 99, 235, 0.09) 0%, rgba(10, 14, 28, 0.94) 100%)', overlayOpacity: 0.8 },
-  customModules: { type: 'gradient', value: 'linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(13, 14, 21, 0.92) 100%)', overlayOpacity: 0.8 },
-  roles: { type: 'gradient', value: 'linear-gradient(135deg, rgba(255, 42, 95, 0.09) 0%, rgba(14, 15, 24, 0.94) 100%)', overlayOpacity: 0.8 },
-  settings: { type: 'gradient', value: 'linear-gradient(135deg, rgba(100, 116, 139, 0.08) 0%, rgba(13, 14, 21, 0.92) 100%)', overlayOpacity: 0.8 },
+  dashboard: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  inventory: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  invoicing: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  finance: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  operatives: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  projects: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  notesReminders: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  googleDrive: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  customModules: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  roles: { type: 'gradient', value: 'none', overlayOpacity: 0 },
+  settings: { type: 'gradient', value: 'none', overlayOpacity: 0 },
 };
 
 /**
- * Hook to retrieve and compute background style for a specific module container.
- * @param {string} moduleKey - e.g. 'dashboard', 'googleDrive', 'notesReminders'
- * @param {object} moduleThemes - The user preferences moduleThemes object
+ * Hook to retrieve clean surface style for a module container.
  */
 export function useModuleTheme(moduleKey, moduleThemes = {}) {
   return useMemo(() => {
     const config = moduleThemes?.[moduleKey] || DEFAULT_MODULE_BACKGROUNDS[moduleKey] || {
       type: 'gradient',
-      value: 'transparent',
-      overlayOpacity: 0.8
+      value: 'none',
+      overlayOpacity: 0
     };
 
     const style = {
-      transition: 'background 0.3s ease, border-color 0.3s ease',
-      borderRadius: 'var(--radius-lg, 12px)',
+      transition: 'background 150ms cubic-bezier(0.25, 0.1, 0.25, 1)',
       position: 'relative'
     };
 
-    if (config.type === 'color') {
+    // Ignore legacy dark neon gradients saved in old configs so macOS Light Mode stays crisp
+    const isLegacyDarkGradient =
+      typeof config.value === 'string' &&
+      /rgba\(\s*(8|10|12|13|14|15|16|18|20),/.test(config.value);
+
+    if (config.type === 'color' && config.value && !isLegacyDarkGradient) {
       style.backgroundColor = config.value;
       style.backgroundImage = 'none';
-    } else if (config.type === 'gradient') {
+    } else if (config.type === 'gradient' && config.value && config.value !== 'none' && !isLegacyDarkGradient) {
       style.backgroundImage = config.value;
-    } else if (config.type === 'image') {
-      const opacity = config.overlayOpacity !== undefined ? config.overlayOpacity : 0.85;
-      style.backgroundImage = `linear-gradient(rgba(10, 11, 16, ${opacity}), rgba(10, 11, 16, ${opacity})), url("${config.value}")`;
+    } else if (config.type === 'image' && config.value) {
+      const opacity = config.overlayOpacity !== undefined ? config.overlayOpacity : 0.88;
+      style.backgroundImage = `linear-gradient(rgba(245, 245, 247, ${opacity}), rgba(245, 245, 247, ${opacity})), url("${config.value}")`;
       style.backgroundSize = 'cover';
       style.backgroundPosition = 'center';
       style.backgroundRepeat = 'no-repeat';
-      style.backgroundAttachment = 'local';
     }
 
     return {
       style,
       config,
-      isCustomized: Boolean(moduleThemes?.[moduleKey])
+      isCustomized: Boolean(moduleThemes?.[moduleKey]) && !isLegacyDarkGradient
     };
   }, [moduleKey, moduleThemes]);
 }

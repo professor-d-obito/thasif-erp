@@ -269,7 +269,7 @@ export default function InventoryView({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `kamui_inventory_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `sdm_inventory_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -632,7 +632,7 @@ export default function InventoryView({
                     type="text" 
                     required
                     className="form-control"
-                    placeholder="e.g. Kamui Dimensional Transmitter"
+                    placeholder="e.g. GitHub Enterprise Cloud Seats"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />

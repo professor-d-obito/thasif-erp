@@ -32,7 +32,7 @@ export default function FinanceView({
     category: 'Enterprise Sales',
     amount: 5000,
     reference: `TRX-${Math.floor(100 + Math.random() * 900)}`,
-    account: 'Kamui Vault Alpha',
+    account: 'SDM Operating Account',
     description: ''
   });
 
@@ -98,7 +98,7 @@ export default function FinanceView({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `kamui_ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `sdm_ledger_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -138,7 +138,7 @@ export default function FinanceView({
       </div>
 
       {/* KPI Cards */}
-      <div className="kpi-grid">
+      <div className="kpi-grid kpi-grid-3">
         <div className="kpi-card">
           <div className="kpi-header">
             <span className="kpi-title">Gross Inflow (Income)</span>
@@ -176,7 +176,7 @@ export default function FinanceView({
               <Wallet size={18} />
             </div>
           </div>
-          <div className="kpi-value" style={{ color: '#ffffff' }}>
+          <div className="kpi-value" style={{ color: 'var(--text-primary)' }}>
             {companyConfig.currency}{netBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
           </div>
           <div className="kpi-footer">
