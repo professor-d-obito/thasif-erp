@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import CustomizableSplashLoader from './components/CustomizableSplashLoader';
 import OnePieceLoadingScreen from './components/OnePieceLoadingScreen';
 import LoginPage from './components/LoginPage';
@@ -39,7 +39,14 @@ import { playChime, playSuccess, playKamuiWarp } from './utils/audio';
 import { checkModulePermission } from './utils/routeGuards';
 import { validateErpBackup } from './utils/security';
 import { checkServerHealth, fetchBootstrapState, seedServerDatabase, syncErpStateToServer } from './utils/apiClient';
-import { supabase, isSupabaseConfigured } from './utils/supabaseClient';
+import {
+  supabase,
+  isSupabaseConfigured,
+  CLIENT_SESSION_ID,
+  mappers,
+  fetchAllFromSupabase,
+  syncFullStateToSupabase
+} from './utils/supabaseClient';
 import { BellRing, AlertTriangle, CheckCircle, ShieldAlert, X, Clock, Users, Crown, LogOut } from 'lucide-react';
 
 const STORAGE_KEYS = {
@@ -135,6 +142,11 @@ export default function App() {
     }
   });
   const [activeAlerts, setActiveAlerts] = useState([]);
+
+  // Sync loop guards so remote hydrations don't echo writes back to Supabase
+  const isRemoteHydratingRef = useRef(false);
+  const supabaseReadyRef = useRef(false);
+  const applyRemoteSnapshotRef = useRef(null);
 
   // Save pinned preference
   useEffect(() => {
@@ -248,9 +260,48 @@ export default function App() {
     localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(safeStaff));
   }, [staffAccounts]);
 
-  // Relational SQL Database: Bootstrapping & Hydration on Initial Load
-  // SERVER IS THE SINGLE SOURCE OF TRUTH — always load from SQL DB first
+  // Helper: apply a full remote snapshot without triggering an echo-sync loop
+  const applyRemoteSnapshot = (d) => {
+    if (!d) return;
+    isRemoteHydratingRef.current = true;
+    if (d.config) {
+      setCompanyConfig(prev => ({
+        ...prev,
+        ...d.config,
+        tileNames: d.config.tileNames || prev.tileNames,
+        moduleThemes: d.config.moduleThemes || prev.moduleThemes,
+        splashConfig: d.config.splashConfig || prev.splashConfig,
+        teamModePermissions: d.config.teamModePermissions || prev.teamModePermissions,
+        menuConfiguration: d.config.menuConfiguration || prev.menuConfiguration,
+      }));
+      if (d.config.name) {
+        document.title = `${d.config.name} — SDM Software ERP`;
+      }
+      if (d.config.theme) {
+        document.documentElement.setAttribute('data-theme', d.config.theme);
+      }
+    }
+    if (Array.isArray(d.inventory) && d.inventory.length > 0) setInventory(d.inventory);
+    if (Array.isArray(d.invoices) && d.invoices.length > 0) setInvoices(d.invoices);
+    if (Array.isArray(d.transactions) && d.transactions.length > 0) setTransactions(d.transactions);
+    if (Array.isArray(d.operatives) && d.operatives.length > 0) setOperatives(d.operatives);
+    if (Array.isArray(d.tasks) && d.tasks.length > 0) setTasks(d.tasks);
+    if (Array.isArray(d.projects) && d.projects.length > 0) setProjects(d.projects);
+    if (Array.isArray(d.notes) && d.notes.length > 0) setNotes(d.notes);
+    if (Array.isArray(d.reminders) && d.reminders.length > 0) setReminders(d.reminders);
+    if (Array.isArray(d.staffAccounts) && d.staffAccounts.length > 0) setStaffAccounts(d.staffAccounts);
+    if (Array.isArray(d.customModules) && d.customModules.length > 0) setCustomModules(d.customModules);
+    if (Array.isArray(d.auditLogs) && d.auditLogs.length > 0) setAuditLogs(d.auditLogs);
+
+    setTimeout(() => {
+      isRemoteHydratingRef.current = false;
+    }, 300);
+  };
+  applyRemoteSnapshotRef.current = applyRemoteSnapshot;
+
+  // Relational SQL Database: Fallback Hydration (runs only if Supabase isn't configured)
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     let isMounted = true;
 
     async function hydrateFromRelationalDatabase() {
@@ -258,9 +309,7 @@ export default function App() {
         const health = await checkServerHealth();
         if (!isMounted || !health.online) return;
 
-        // If backend database has no inventory items, seed it from initial data
         if (health.stats && health.stats.inventoryRecords === 0) {
-          console.log('[SQL Client] Seeding empty relational database...');
           await seedServerDatabase({
             config: companyConfig,
             inventory,
@@ -275,40 +324,11 @@ export default function App() {
             customModules,
             auditLogs
           });
-          // After seeding, hydrate from the server so all visitors start from the same state
-          const bootstrap = await fetchBootstrapState();
-          if (bootstrap.ok && bootstrap.data && isMounted) {
-            const d = bootstrap.data;
-            if (d.config) setCompanyConfig(prev => ({ ...prev, ...d.config }));
-            if (Array.isArray(d.inventory)) setInventory(d.inventory);
-            if (Array.isArray(d.invoices)) setInvoices(d.invoices);
-            if (Array.isArray(d.transactions)) setTransactions(d.transactions);
-            if (Array.isArray(d.operatives)) setOperatives(d.operatives);
-            if (Array.isArray(d.tasks)) setTasks(d.tasks);
-            if (Array.isArray(d.projects)) setProjects(d.projects);
-            if (Array.isArray(d.notes)) setNotes(d.notes);
-            if (Array.isArray(d.reminders)) setReminders(d.reminders);
-            if (Array.isArray(d.staffAccounts)) setStaffAccounts(d.staffAccounts);
-            if (Array.isArray(d.customModules)) setCustomModules(d.customModules);
-          }
-        } else {
-          // ALWAYS hydrate from SQL server — overrides any local browser state
-          const bootstrap = await fetchBootstrapState();
-          if (bootstrap.ok && bootstrap.data && isMounted) {
-            const d = bootstrap.data;
-            if (d.config) setCompanyConfig(prev => ({ ...prev, ...d.config }));
-            if (Array.isArray(d.inventory)) setInventory(d.inventory);
-            if (Array.isArray(d.invoices)) setInvoices(d.invoices);
-            if (Array.isArray(d.transactions)) setTransactions(d.transactions);
-            if (Array.isArray(d.operatives)) setOperatives(d.operatives);
-            if (Array.isArray(d.tasks)) setTasks(d.tasks);
-            if (Array.isArray(d.projects)) setProjects(d.projects);
-            if (Array.isArray(d.notes)) setNotes(d.notes);
-            if (Array.isArray(d.reminders)) setReminders(d.reminders);
-            if (Array.isArray(d.staffAccounts)) setStaffAccounts(d.staffAccounts);
-            if (Array.isArray(d.customModules)) setCustomModules(d.customModules);
-            console.log('[SQL Client] ✅ State loaded from shared SQL Database — all visitors see the same data.');
-          }
+        }
+        const bootstrap = await fetchBootstrapState();
+        if (bootstrap.ok && bootstrap.data && isMounted) {
+          applyRemoteSnapshotRef.current?.(bootstrap.data);
+          console.log('[SQL Client] State loaded from local SQL Database.');
         }
       } catch (err) {
         console.warn('[SQL Client] Offline fallback active:', err.message);
@@ -319,176 +339,177 @@ export default function App() {
     return () => { isMounted = false; };
   }, []);
 
-  // Supabase Realtime Synchronization Channel (WebSocket Push < 150ms)
-  // Ensures any Super Admin updates (logos, company name, assets) immediately update all open tabs & devices
+  // Direct Supabase Cloud Hydration + Realtime CDC + Broadcast Sync (APK & Web)
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
 
     let isMounted = true;
+    let refreshTimer = null;
 
-    // 1. Initial hydration from Supabase
-    const hydrateFromSupabase = async () => {
+    const hydrateAllFromSupabase = async (label = 'Initial') => {
       try {
-        const { data, error } = await supabase
-          .from('company_config')
-          .select('*')
-          .eq('id', 'default')
-          .maybeSingle();
-
-        if (data && !error && isMounted) {
-          setCompanyConfig(prev => ({
-            ...prev,
-            name: data.name || prev.name,
-            subtitle: data.subtitle || prev.subtitle,
-            leader: data.leader || prev.leader,
-            leaderTitle: data.leader_title || prev.leaderTitle,
-            currency: data.currency || prev.currency,
-            taxRate: data.tax_rate ?? prev.taxRate,
-            logoUrl: data.logo_url || prev.logoUrl,
-            bannerUrl: data.banner_url || prev.bannerUrl,
-            loginBgUrl: data.login_bg_url || prev.loginBgUrl,
-            loginAvatarUrl: data.login_avatar_url || prev.loginAvatarUrl,
-            theme: data.theme || prev.theme,
-            tileNames: data.tile_names ? JSON.parse(data.tile_names) : prev.tileNames,
-            moduleThemes: data.module_themes ? JSON.parse(data.module_themes) : prev.moduleThemes,
-            splashConfig: data.splash_config ? JSON.parse(data.splash_config) : prev.splashConfig,
-            teamModePermissions: data.team_mode_permissions ? JSON.parse(data.team_mode_permissions) : prev.teamModePermissions
-          }));
-          console.log('[Supabase Realtime] Hydrated global config from Supabase.');
+        const res = await fetchAllFromSupabase();
+        if (!isMounted) return;
+        if (res.ok && res.data) {
+          applyRemoteSnapshotRef.current?.(res.data);
+          supabaseReadyRef.current = true;
+          console.log(`[Supabase Sync] ${label} hydration complete (all tables).`);
+        } else {
+          console.warn('[Supabase Sync] Hydration error:', res.error);
         }
       } catch (err) {
-        console.warn('[Supabase Realtime Hydration]:', err.message);
+        console.warn('[Supabase Sync] Offline fallback:', err.message);
       }
     };
 
-    hydrateFromSupabase();
+    hydrateAllFromSupabase('Initial');
+
+    const scheduleRemoteRefresh = (reason) => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        if (isMounted) hydrateAllFromSupabase(`Realtime:${reason}`);
+      }, 250);
+    };
 
     const applyIncomingConfig = (update) => {
-      setCompanyConfig(prev => {
-        const nextLogo = update.logo_url 
-          ? `${update.logo_url.split('?')[0]}?t=${Date.now()}` 
-          : prev.logoUrl;
-        const nextBanner = update.banner_url 
-          ? `${update.banner_url.split('?')[0]}?t=${Date.now()}` 
-          : prev.bannerUrl;
-
-        return {
-          ...prev,
-          name: update.name ?? prev.name,
-          subtitle: update.subtitle ?? prev.subtitle,
-          leader: update.leader ?? prev.leader,
-          leaderTitle: update.leader_title ?? prev.leaderTitle,
-          currency: update.currency ?? prev.currency,
-          taxRate: update.tax_rate ?? prev.taxRate,
-          logoUrl: nextLogo,
-          bannerUrl: nextBanner,
-          loginBgUrl: update.login_bg_url ?? prev.loginBgUrl,
-          loginAvatarUrl: update.login_avatar_url ?? prev.loginAvatarUrl,
-          theme: update.theme ?? prev.theme,
-          tileNames: update.tile_names ? (typeof update.tile_names === 'string' ? JSON.parse(update.tile_names) : update.tile_names) : prev.tileNames,
-          moduleThemes: update.module_themes ? (typeof update.module_themes === 'string' ? JSON.parse(update.module_themes) : update.module_themes) : prev.moduleThemes,
-          splashConfig: update.splash_config ? (typeof update.splash_config === 'string' ? JSON.parse(update.splash_config) : update.splash_config) : prev.splashConfig,
-          teamModePermissions: update.team_mode_permissions ? (typeof update.team_mode_permissions === 'string' ? JSON.parse(update.team_mode_permissions) : update.team_mode_permissions) : prev.teamModePermissions
-        };
-      });
-
-      if (update.name) {
-        document.title = `${update.name} — SDM Software ERP`;
-      }
-      if (update.theme) {
-        document.documentElement.setAttribute('data-theme', update.theme);
-      }
+      const mapped = mappers.company_config.fromDb(update);
+      if (!mapped) return;
+      isRemoteHydratingRef.current = true;
+      setCompanyConfig(prev => ({
+        ...prev,
+        ...mapped,
+        logoUrl: mapped.logoUrl ? `${mapped.logoUrl.split('?')[0]}?t=${Date.now()}` : prev.logoUrl,
+        bannerUrl: mapped.bannerUrl ? `${mapped.bannerUrl.split('?')[0]}?t=${Date.now()}` : prev.bannerUrl,
+        tileNames: mapped.tileNames || prev.tileNames,
+        moduleThemes: mapped.moduleThemes || prev.moduleThemes,
+        splashConfig: mapped.splashConfig || prev.splashConfig,
+        teamModePermissions: mapped.teamModePermissions || prev.teamModePermissions,
+        menuConfiguration: mapped.menuConfiguration || prev.menuConfiguration,
+      }));
+      if (mapped.name) document.title = `${mapped.name} — SDM Software ERP`;
+      if (mapped.theme) document.documentElement.setAttribute('data-theme', mapped.theme);
+      setTimeout(() => { isRemoteHydratingRef.current = false; }, 300);
     };
 
-    // 2. Realtime PostgreSQL Channel (CDC)
-    const postgresChannel = supabase
+    // Realtime PostgreSQL CDC across all ERP tables
+    const postgresTables = [
+      'inventory', 'invoices', 'transactions', 'operatives',
+      'projects', 'tasks', 'notes', 'reminders', 'custom_modules', 'staff_accounts'
+    ];
+
+    let postgresChannel = supabase
       .channel('erp-realtime-postgres')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'company_config' },
         (payload) => {
           if (!isMounted || !payload.new) return;
-          console.log('[Postgres Realtime Event]:', payload.new);
           applyIncomingConfig(payload.new);
         }
-      )
-      .subscribe();
+      );
 
-    // 3. Ultra-Low Latency Broadcast Channel (<100ms push directly across open sessions)
+    postgresTables.forEach((tbl) => {
+      postgresChannel = postgresChannel.on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: tbl },
+        () => {
+          if (!isMounted) return;
+          scheduleRemoteRefresh(tbl);
+        }
+      );
+    });
+    postgresChannel.subscribe();
+
+    // Fast Broadcast channel (<100ms push across active devices)
     const broadcastChan = supabase
       .channel('erp-sync-broadcast')
       .on('broadcast', { event: 'state_mutation' }, (event) => {
         if (!isMounted || !event.payload) return;
-        const { scope, data } = event.payload;
-        console.log('[Broadcast Event Received]:', scope);
+        const { scope, data, source } = event.payload;
+        if (source === CLIENT_SESSION_ID) return;
         if (scope === 'company_config' && data) {
           applyIncomingConfig(data);
+        } else {
+          scheduleRemoteRefresh(scope || 'broadcast');
         }
       })
       .subscribe();
 
+    // Re-sync whenever app returns to foreground (essential for Android APK)
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        hydrateAllFromSupabase('Resume');
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
     return () => {
       isMounted = false;
+      clearTimeout(refreshTimer);
+      document.removeEventListener('visibilitychange', handleVisibility);
       supabase.removeChannel(postgresChannel);
       supabase.removeChannel(broadcastChan);
     };
   }, []);
 
-  // Live Polling: Re-fetch from SQL server every 15 seconds so all visitors
-  // automatically see changes made by other visitors without refreshing.
+  // Live Polling Fallback: only when Supabase isn't configured (avoids localhost calls on Android APK)
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     const pollInterval = setInterval(async () => {
       try {
         const health = await checkServerHealth();
         if (!health.online) return;
         const bootstrap = await fetchBootstrapState();
         if (bootstrap.ok && bootstrap.data) {
-          const d = bootstrap.data;
-          if (d.config) setCompanyConfig(prev => ({ ...prev, ...d.config }));
-          if (Array.isArray(d.inventory)) setInventory(d.inventory);
-          if (Array.isArray(d.invoices)) setInvoices(d.invoices);
-          if (Array.isArray(d.transactions)) setTransactions(d.transactions);
-          if (Array.isArray(d.operatives)) setOperatives(d.operatives);
-          if (Array.isArray(d.tasks)) setTasks(d.tasks);
-          if (Array.isArray(d.projects)) setProjects(d.projects);
-          if (Array.isArray(d.notes)) setNotes(d.notes);
-          if (Array.isArray(d.reminders)) setReminders(d.reminders);
-          if (Array.isArray(d.staffAccounts)) setStaffAccounts(d.staffAccounts);
-          if (Array.isArray(d.customModules)) setCustomModules(d.customModules);
+          applyRemoteSnapshotRef.current?.(bootstrap.data);
         }
       } catch {
         // Silently ignore poll errors
       }
-    }, 15000); // Poll every 15 seconds
+    }, 15000);
 
     return () => clearInterval(pollInterval);
   }, []);
 
-  // Relational SQL Database: Debounced Auto-Sync on state mutations
+  // Debounced Auto-Sync on local user mutations -> Supabase (primary) + local SQL server (dev only)
   useEffect(() => {
+    if (isRemoteHydratingRef.current) return;
+
     const timer = setTimeout(async () => {
-      try {
-        await syncErpStateToServer({
-          config: companyConfig,
-          inventory,
-          invoices,
-          transactions,
-          operatives,
-          tasks,
-          projects,
-          notes,
-          reminders,
-          staffAccounts,
-          customModules,
-          auditLogs
-        });
-      } catch (err) {
-        // Silently preserve offline resilience
+      if (isRemoteHydratingRef.current) return;
+
+      const snapshot = {
+        config: companyConfig,
+        inventory,
+        invoices,
+        transactions,
+        operatives,
+        tasks,
+        projects,
+        notes,
+        reminders,
+        staffAccounts,
+        customModules,
+        auditLogs
+      };
+
+      if (isSupabaseConfigured && supabaseReadyRef.current) {
+        try {
+          await syncFullStateToSupabase(snapshot);
+        } catch (err) {
+          console.warn('[Supabase Auto-Sync]:', err.message);
+        }
+      } else if (!isSupabaseConfigured) {
+        try {
+          await syncErpStateToServer(snapshot);
+        } catch {
+          // Silently preserve offline resilience
+        }
       }
-    }, 2000);
+    }, 1200);
 
     return () => clearTimeout(timer);
-  }, [companyConfig, inventory, invoices, transactions, operatives, tasks, projects, notes, reminders, staffAccounts, customModules]);
+  }, [companyConfig, inventory, invoices, transactions, operatives, tasks, projects, notes, reminders, staffAccounts, customModules, auditLogs]);
 
   // 2.3 Reminder Chrono Watcher: checks every 20 seconds for reminder timestamps
   useEffect(() => {

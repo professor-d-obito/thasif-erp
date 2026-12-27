@@ -17,6 +17,13 @@ import {
   Trash2
 } from 'lucide-react';
 import { playChime, playSuccess } from '../utils/audio';
+import {
+  supabase,
+  isSupabaseConfigured,
+  fetchExercisesFromSupabase,
+  upsertExerciseToSupabase,
+  deleteExerciseFromSupabase
+} from '../utils/supabaseClient';
 
 const STORAGE_KEY = 'sdm_erp_exercises_v1';
 const LOGS_KEY = 'sdm_erp_exercise_logs_v1';
@@ -410,6 +417,36 @@ export default function ExerciseView({ addAuditLog = () => {}, companyConfig = {
     }
   }, [exercises]);
 
+  // Direct Supabase hydration + Realtime sync for Exercises (APK & Web)
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    let isMounted = true;
+
+    const loadExercises = async () => {
+      const res = await fetchExercisesFromSupabase();
+      if (isMounted && res.ok && Array.isArray(res.data) && res.data.length > 0) {
+        setExercises(res.data);
+      }
+    };
+    loadExercises();
+
+    const ch = supabase
+      .channel('sdm-exercises-realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'exercises' },
+        () => {
+          if (isMounted) loadExercises();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      isMounted = false;
+      supabase.removeChannel(ch);
+    };
+  }, []);
+
   useEffect(() => {
     try {
       const allLogs = JSON.parse(localStorage.getItem(LOGS_KEY) || '{}');
@@ -476,6 +513,7 @@ export default function ExerciseView({ addAuditLog = () => {}, companyConfig = {
       isCustom: true
     };
     setExercises(prev => [created, ...prev]);
+    upsertExerciseToSupabase(created);
     addAuditLog({
       user: companyConfig.leader || 'SDM Admin',
       action: 'EXERCISE_CREATED',
@@ -489,6 +527,7 @@ export default function ExerciseView({ addAuditLog = () => {}, companyConfig = {
     playChime();
     setExercises(prev => prev.filter(x => x.id !== id));
     setCompletedToday(prev => prev.filter(x => x !== id));
+    deleteExerciseFromSupabase(id);
     if (selectedExercise?.id === id) setSelectedExercise(null);
   };
 
