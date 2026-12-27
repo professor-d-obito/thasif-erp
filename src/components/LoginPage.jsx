@@ -38,6 +38,14 @@ import {
   recordSuccessfulLogin
 } from '../utils/security';
 import { supabase, isSupabaseConfigured } from '../utils/supabaseClient';
+import {
+  getDeviceThemePreference,
+  saveDeviceThemePreference,
+  resolveEffectiveTheme,
+  isDarkThemeName,
+  applyThemeToDocument,
+  subscribeSystemThemeChange
+} from '../utils/theme';
 
 const DEFAULT_ADMIN_HASH = 'c0d34a58fb5b7be233b1ca92ff13f689bf33ffbf211ef4dbb1a5b7217030239e'; // SDM@Admin2026
 const DEFAULT_PIN_HASH = '157d559add00f29857410b76c5afd79a183575199db7d8104f3227d6c717930b'; // 202601
@@ -500,13 +508,22 @@ export default function LoginPage({
     setRequestSubmitted(true);
   };
 
-  const [isDarkLogin, setIsDarkLogin] = useState(
-    companyConfig.theme === 'macos-dark'
+  const [isDarkLogin, setIsDarkLogin] = useState(() =>
+    isDarkThemeName(resolveEffectiveTheme(getDeviceThemePreference()))
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', isDarkLogin ? 'macos-dark' : 'macos-light');
+    applyThemeToDocument(isDarkLogin ? 'macos-dark' : 'macos-light');
   }, [isDarkLogin]);
+
+  // Adapt Login screen automatically when user toggles phone/OS Dark Mode
+  useEffect(() => {
+    return subscribeSystemThemeChange((sysTheme) => {
+      if (getDeviceThemePreference() === 'system') {
+        setIsDarkLogin(isDarkThemeName(sysTheme));
+      }
+    });
+  }, []);
 
   return (
     <div className="login-page-container macos-login-canvas" id="sdm-login-page">
@@ -535,7 +552,13 @@ export default function LoginPage({
           <button
             type="button"
             className="action-icon-btn"
-            onClick={() => setIsDarkLogin(prev => !prev)}
+            onClick={() => {
+              setIsDarkLogin(prev => {
+                const next = !prev;
+                saveDeviceThemePreference(next ? 'macos-dark' : 'macos-light');
+                return next;
+              });
+            }}
             title={isDarkLogin ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             aria-label="Toggle appearance"
           >

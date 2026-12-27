@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#0071E3</color>
+    <color name="colorPrimaryDark">#F5F5F7</color>
+    <color name="colorAccent">#0071E3</color>
+    <color name="sdm_window_bg">#F5F5F7</color>
+</resources>

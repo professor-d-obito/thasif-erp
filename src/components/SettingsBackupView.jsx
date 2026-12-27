@@ -36,6 +36,7 @@ import { playChime, playSuccess } from '../utils/audio';
 import { GRADIENT_PRESETS, DEFAULT_MODULE_BACKGROUNDS } from '../utils/useModuleTheme';
 import { uploadObjectStorageFile } from '../utils/apiClient';
 import { uploadBrandingAssetToSupabase, isSupabaseConfigured, saveCompanyConfigToSupabase } from '../utils/supabaseClient';
+import { saveDeviceThemePreference, applyThemeToDocument } from '../utils/theme';
 import CustomizableSplashLoader from './CustomizableSplashLoader';
 
 const DEFAULT_TILE_NAMES = {
@@ -53,7 +54,8 @@ const DEFAULT_TILE_NAMES = {
 };
 
 const THEME_OPTIONS = [
-  { id: 'macos-light', label: 'macOS Light (Default)', color: '#0071E3', secondary: '#F5F5F7' },
+  { id: 'system', label: 'Auto (Follow Device System)', color: '#0071E3', secondary: '#161617' },
+  { id: 'macos-light', label: 'macOS Light', color: '#0071E3', secondary: '#F5F5F7' },
   { id: 'macos-dark', label: 'macOS Dark (Space Black)', color: '#0A84FF', secondary: '#161617' },
   { id: 'stadium-cobalt', label: 'Corporate Cobalt (Dark)', color: '#38bdf8', secondary: '#1e40af' },
   { id: 'stadium-emerald', label: 'DevOps Emerald (Dark)', color: '#10b981', secondary: '#065f46' },
@@ -183,9 +185,10 @@ export default function SettingsBackupView({
       await saveCompanyConfigToSupabase(updatedConfig);
     }
 
-    // Update document title dynamically
-    document.title = `${formData.name} // Crimson Protocol — ${formData.leader}`;
-    document.documentElement.setAttribute('data-theme', formData.theme || 'stadium-cobalt');
+    // Update document title & theme dynamically (respecting system auto mode)
+    document.title = `${formData.name} — Software Developer Machine`;
+    saveDeviceThemePreference(formData.theme || 'system');
+    applyThemeToDocument(formData.theme || 'system');
 
     setSaveSuccess(true);
     setTimeout(() => setSaveSuccess(false), 2500);
@@ -726,7 +729,8 @@ export default function SettingsBackupView({
                         onClick={() => {
                           playChime();
                           setFormData({ ...formData, theme: theme.id });
-                          document.documentElement.setAttribute('data-theme', theme.id);
+                          saveDeviceThemePreference(theme.id);
+                          applyThemeToDocument(theme.id);
                         }}
                         style={{
                           display: 'flex',
@@ -827,7 +831,8 @@ export default function SettingsBackupView({
                         onClick={() => {
                           playSuccess();
                           setFormData({ ...formData, theme: mixerBase });
-                          document.documentElement.setAttribute('data-theme', mixerBase);
+                          saveDeviceThemePreference(mixerBase);
+                          applyThemeToDocument(mixerBase);
                           document.documentElement.style.setProperty('--accent-primary', mixerAccent);
                           document.documentElement.style.setProperty('--accent-cyan', mixerAccent);
                           addAuditLog({

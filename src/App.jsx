@@ -47,6 +47,11 @@ import {
   fetchAllFromSupabase,
   syncFullStateToSupabase
 } from './utils/supabaseClient';
+import {
+  getDeviceThemePreference,
+  applyThemeToDocument,
+  subscribeSystemThemeChange
+} from './utils/theme';
 import { BellRing, AlertTriangle, CheckCircle, ShieldAlert, X, Clock, Users, Crown, LogOut } from 'lucide-react';
 
 const STORAGE_KEYS = {
@@ -198,13 +203,26 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSidebarOpen, isSidebarPinned]);
 
-  // Synchronize state changes to LocalStorage
+  // Synchronize state changes to LocalStorage & follow OS/Phone System Theme
   useEffect(() => {
     // Security Sanitization: Never persist plaintext adminPassword into localStorage
     const { adminPassword, ...safeConfig } = companyConfig;
     localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(safeConfig));
-    document.documentElement.setAttribute('data-theme', companyConfig.theme || 'macos-light');
+    const pref = getDeviceThemePreference();
+    applyThemeToDocument(pref === 'system' ? 'system' : (pref || companyConfig.theme));
   }, [companyConfig]);
+
+  // Listen live when user switches Phone/OS Dark <-> Light Mode
+  useEffect(() => {
+    const applyCurrent = () => {
+      const pref = getDeviceThemePreference();
+      if (!pref || pref === 'system') {
+        applyThemeToDocument('system');
+      }
+    };
+    applyCurrent();
+    return subscribeSystemThemeChange(applyCurrent);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(inventory));
@@ -277,8 +295,11 @@ export default function App() {
       if (d.config.name) {
         document.title = `${d.config.name} — SDM Software ERP`;
       }
-      if (d.config.theme) {
-        document.documentElement.setAttribute('data-theme', d.config.theme);
+      const devicePref = getDeviceThemePreference();
+      if (devicePref && devicePref !== 'system') {
+        applyThemeToDocument(devicePref);
+      } else {
+        applyThemeToDocument('system');
       }
     }
     if (Array.isArray(d.inventory) && d.inventory.length > 0) setInventory(d.inventory);
@@ -387,7 +408,11 @@ export default function App() {
         menuConfiguration: mapped.menuConfiguration || prev.menuConfiguration,
       }));
       if (mapped.name) document.title = `${mapped.name} — SDM Software ERP`;
-      if (mapped.theme) document.documentElement.setAttribute('data-theme', mapped.theme);
+      if (getDeviceThemePreference() === 'system') {
+        applyThemeToDocument('system');
+      } else if (mapped.theme) {
+        applyThemeToDocument(mapped.theme);
+      }
       setTimeout(() => { isRemoteHydratingRef.current = false; }, 300);
     };
 

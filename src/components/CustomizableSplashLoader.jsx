@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FastForward, X } from 'lucide-react';
 import { playChime, playKamuiWarp } from '../utils/audio';
+import { getDeviceThemePreference, resolveEffectiveTheme, isDarkThemeName } from '../utils/theme';
 
 export default function CustomizableSplashLoader({
   onLoadingComplete,
@@ -27,7 +28,7 @@ export default function CustomizableSplashLoader({
     ]
   };
 
-  const isDark = companyConfig.theme === 'macos-dark';
+  const isDark = isDarkThemeName(resolveEffectiveTheme(getDeviceThemePreference()));
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentStepIdx, setCurrentStepIdx] = useState(0);

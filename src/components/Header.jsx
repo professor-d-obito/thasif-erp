@@ -28,6 +28,13 @@ import {
   Dumbbell
 } from 'lucide-react';
 import { playChime, toggleSound, playSuccess } from '../utils/audio';
+import {
+  getDeviceThemePreference,
+  saveDeviceThemePreference,
+  resolveEffectiveTheme,
+  isDarkThemeName,
+  applyThemeToDocument
+} from '../utils/theme';
 import { checkServerHealth } from '../utils/apiClient';
 
 export default function Header({
@@ -49,7 +56,8 @@ export default function Header({
   onToggleSidebar = () => { }
 }) {
   const STADIUM_THEMES = [
-    { id: 'macos-light', name: 'macOS Light (Default)', accent: '#0071E3', bg: '#F5F5F7', desc: 'Apple HIG Warm/Cool Off-White' },
+    { id: 'system', name: 'Auto (Follow Device)', accent: '#0071E3', bg: 'linear-gradient(135deg, #F5F5F7 50%, #161617 50%)', desc: 'Matches phone & OS Light/Dark mode' },
+    { id: 'macos-light', name: 'macOS Light', accent: '#0071E3', bg: '#F5F5F7', desc: 'Apple HIG Warm/Cool Off-White' },
     { id: 'macos-dark', name: 'macOS Dark (Space Black)', accent: '#0A84FF', bg: '#161617', desc: 'Deep Charcoal & Hairline Borders' },
     { id: 'stadium-cobalt', name: 'Corporate Cobalt (Dark)', accent: '#2563eb', bg: '#07090e', desc: 'Classic Dark Blue' },
     { id: 'stadium-emerald', name: 'DevOps Emerald (Dark)', accent: '#10b981', bg: '#050e0a', desc: 'Clean Dark Slate' },
@@ -126,10 +134,9 @@ export default function Header({
 
   const handleThemeSelect = (themeName) => {
     playChime();
-    setCompanyConfig(prev => ({ ...prev, theme: themeName }));
-    document.documentElement.setAttribute('data-theme', themeName);
-    // Reset any inline overrides
-    document.documentElement.style.cssText = '';
+    saveDeviceThemePreference(themeName);
+    const effective = applyThemeToDocument(themeName);
+    setCompanyConfig(prev => ({ ...prev, theme: effective }));
     setShowThemeMenu(false);
   };
 
@@ -197,7 +204,8 @@ export default function Header({
     'notes'.includes(searchQuery.toLowerCase()) ||
     'reminders'.includes(searchQuery.toLowerCase()));
 
-  const isDarkMode = companyConfig.theme && companyConfig.theme !== 'macos-light' && companyConfig.theme !== 'stadium-daylight' && companyConfig.theme !== 'konoha-light';
+  const effectiveTheme = resolveEffectiveTheme(getDeviceThemePreference());
+  const isDarkMode = isDarkThemeName(effectiveTheme);
 
   const handleQuickDarkLightToggle = () => {
     const nextTheme = isDarkMode ? 'macos-light' : 'macos-dark';
